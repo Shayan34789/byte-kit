@@ -4,6 +4,7 @@ import { CookieBanner } from "@/components/cookie-banner";
 import { BackToTop } from "@/components/back-to-top";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { AdSense } from "@/components/adsense";
 import { siteUrl, StructuredData } from "@/lib/structured-data";
 import "./globals.css";
 
@@ -48,6 +49,9 @@ export const metadata: Metadata = {
   creator: "Byte-Kit",
   publisher: "Byte-Kit",
   referrer: "origin-when-cross-origin",
+  other: {
+    "google-adsense-account": "ca-pub-2166178232991943",
+  },
   robots: {
     index: true,
     follow: true,
@@ -81,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={`${inter.variable} min-h-[100dvh] bg-canvas text-ink antialiased`}>
         <GoogleAnalytics />
+        <AdSense />
         <ScrollProgress />
         {children}
         <CookieBanner />
