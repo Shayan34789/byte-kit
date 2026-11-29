@@ -39,8 +39,21 @@ export function canvasToBlob(
   return new Promise((resolve, reject) => {
     canvas.toBlob(
       (blob) => {
-        if (blob) resolve(blob);
-        else reject(new Error(`This browser cannot encode ${type}.`));
+        if (!blob) {
+          reject(new Error(`This browser cannot encode ${type}.`));
+          return;
+        }
+        // Per spec, an unsupported type silently falls back to PNG instead of
+        // failing — never hand the user a mislabeled file.
+        if (blob.type && blob.type !== type) {
+          reject(
+            new Error(
+              `This browser cannot encode ${type.replace("image/", "").toUpperCase()} — it silently substituted ${blob.type.replace("image/", "").toUpperCase()} instead, so no file was produced. Try a different browser, or convert to WebP or JPEG instead.`
+            )
+          );
+          return;
+        }
+        resolve(blob);
       },
       type,
       quality
