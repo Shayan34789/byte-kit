@@ -80,6 +80,34 @@ export function ToolShell({
           </section>
         )}
 
+        {content && content.example && (
+          <section className="mt-12" aria-labelledby="example-heading">
+            <h2 id="example-heading" className="text-lg font-semibold tracking-tight text-zinc-100">
+              Example
+            </h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-400">
+              {content.example.intro}
+            </p>
+            <div className="mt-5 space-y-5">
+              <div>
+                <p className="text-[13px] font-medium text-zinc-500">{content.example.inputLabel}</p>
+                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-zinc-800/80 bg-[#101012] p-4 font-mono text-[13px] leading-relaxed text-zinc-300">
+                  {content.example.input}
+                </pre>
+              </div>
+              <div>
+                <p className="text-[13px] font-medium text-zinc-500">{content.example.outputLabel}</p>
+                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-zinc-800/80 bg-[#101012] p-4 font-mono text-[13px] leading-relaxed text-zinc-300">
+                  {content.example.output}
+                </pre>
+              </div>
+            </div>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-400">
+              {content.example.note}
+            </p>
+          </section>
+        )}
+
         {usage && usage.length > 0 && (
           <section className="mt-12" aria-labelledby="how-to-use-heading">
             <h2 id="how-to-use-heading" className="text-lg font-semibold tracking-tight text-zinc-100">
