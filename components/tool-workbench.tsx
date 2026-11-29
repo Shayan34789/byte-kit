@@ -247,14 +247,21 @@ function JsonYamlCsv() {
 }
 
 // 2. CSS Generators
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace("#", "");
+  const v = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
 function CssGenerator({ shadow = false }: { shadow?: boolean }) {
   const [blur, setBlur] = useState(shadow ? "24" : "16");
   const [opacity, setOpacity] = useState(shadow ? "0.35" : "0.2");
   const [color, setColor] = useState(shadow ? "#000000" : "#ffffff");
+  const [r, g, b] = hexToRgb(color);
 
   const css = shadow
-    ? `/* Layered Tactile Shadow */\nbox-shadow: 0 12px ${blur}px rgba(0, 0, 0, ${opacity});`
-    : `/* Frosted Glass Refraction */\nbackground: rgba(255, 255, 255, ${opacity});\nbackdrop-filter: blur(${blur}px);\n-webkit-backdrop-filter: blur(${blur}px);\nborder: 1px solid rgba(255, 255, 255, 0.12);`;
+    ? `/* Layered Tactile Shadow */\nbox-shadow: 0 12px ${blur}px rgba(${r}, ${g}, ${b}, ${opacity});`
+    : `/* Frosted Glass Refraction */\nbackground: rgba(${r}, ${g}, ${b}, ${opacity});\nbackdrop-filter: blur(${blur}px);\n-webkit-backdrop-filter: blur(${blur}px);\nborder: 1px solid rgba(${r}, ${g}, ${b}, 0.25);`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -294,7 +301,7 @@ function CssGenerator({ shadow = false }: { shadow?: boolean }) {
         </div>
 
         <div className="flex items-center justify-between font-mono text-xs text-zinc-300">
-          <span>Surface Tint</span>
+          <span>{shadow ? "Shadow Color" : "Surface Tint"}</span>
           <div className="flex items-center gap-2">
             <span className="text-zinc-500">{color}</span>
             <input
@@ -308,16 +315,17 @@ function CssGenerator({ shadow = false }: { shadow?: boolean }) {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-zinc-800 bg-gradient-to-tr from-zinc-950 via-zinc-900 to-zinc-950 p-8">
+        <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-zinc-800 bg-gradient-to-tr from-blue-950 via-zinc-900 to-emerald-950 p-8">
           <div
             className="flex h-24 w-48 items-center justify-center rounded-xl text-center font-mono text-xs font-semibold text-zinc-100 transition-all"
             style={
               shadow
-                ? { boxShadow: `0 12px ${blur}px rgba(0, 0, 0, ${opacity})`, backgroundColor: "#1e2025" }
+                ? { boxShadow: `0 12px ${blur}px rgba(${r}, ${g}, ${b}, ${opacity})`, backgroundColor: "#1e2025" }
                 : {
-                    backgroundColor: `rgba(255, 255, 255, ${opacity})`,
+                    backgroundColor: `rgba(${r}, ${g}, ${b}, ${opacity})`,
                     backdropFilter: `blur(${blur}px)`,
-                    border: "1px solid rgba(255, 255, 255, 0.15)",
+                    WebkitBackdropFilter: `blur(${blur}px)`,
+                    border: `1px solid rgba(${r}, ${g}, ${b}, 0.25)`,
                   }
             }
           >
