@@ -38,6 +38,18 @@ function toJsx(svg: string, stripSize: boolean): string {
   return out;
 }
 
+// Vue templates use plain HTML attribute names (class, stroke-width, ...),
+// so the only cleanup is the prolog/comments and the optional size strip.
+function toVue(svg: string, stripSize: boolean): string {
+  let out = svg.replace(/<\?xml[^>]*\?>/g, "").replace(/<!--[\s\S]*?-->/g, "").trim();
+  if (stripSize) {
+    out = out.replace(/<svg([^>]*?)\s+(width|height)="[^"]*"/g, "<svg$1");
+    out = out.replace(/<svg([^>]*?)\s+(width|height)="[^"]*"/g, "<svg$1");
+  }
+  out = out.replace(/\s{2,}/g, " ").replace(/\s+>/g, ">");
+  return out;
+}
+
 const SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
   <circle cx="12" cy="12" r="10" />
   <path d="M12 8v4l3 3" />
@@ -52,15 +64,16 @@ export function SvgToComponent() {
   const output = useMemo(() => {
     if (!input.trim()) return "";
     if (!/<svg[\s>]/i.test(input)) return "Error: that doesn't look like SVG markup.";
-    const jsx = toJsx(input, stripSize);
     const name = /^[A-Z][A-Za-z0-9]*$/.test(componentName) ? componentName : "Icon";
     if (target === "react") {
+      const jsx = toJsx(input, stripSize);
       const inner = jsx
         .replace(/^<svg/, "<svg {...props}")
         .replace(/<\/svg>\s*$/, "</svg>");
       return `import type { SVGProps } from "react";\n\nexport function ${name}(props: SVGProps<SVGSVGElement>) {\n  return (\n    ${inner}\n  );\n}`;
     }
-    return `<template>\n  ${jsx}\n</template>\n\n<script setup lang="ts">\n// Use as <${name} /> — pass class, width, height, or style as attributes.\n</script>`;
+    const vueSvg = toVue(input, stripSize);
+    return `<template>\n  ${vueSvg}\n</template>\n\n<script setup lang="ts">\n// Use as <${name} /> — pass class, width, height, or style as attributes.\n</script>`;
   }, [input, target, componentName, stripSize]);
 
   const loadFile = (file: File | undefined) => {

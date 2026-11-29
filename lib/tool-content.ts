@@ -104,7 +104,7 @@ export const toolContent: Record<string, ToolContent> = {
       inputLabel: "Settings",
       input: "Password: correct horse battery staple\nMode: Bcrypt\nCost: 10",
       outputLabel: "Output",
-      output: "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      output: "$2b$10$5R1Hp/YyA7PnxUqy7A4aaO1T7wc.kTFg57T/JiH858MhEfEMGml56",
       note: "The 22 characters after the cost are the salt, and they are random — hashing the same password again gives a completely different string that still verifies as correct.",
     },
     faqs: [

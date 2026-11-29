@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { CopyButton } from "./copy-button";
 import {
@@ -575,11 +575,19 @@ function JwtDecoder() {
 
 // 6. Password & UUID Generator
 function PasswordUuid() {
-  const [length, setLength] = useState(24);
+  const [lengthInput, setLengthInput] = useState("24");
   const [password, setPassword] = useState("");
   const [uuid, setUuid] = useState("");
 
+  const clampedLength = () => {
+    const n = parseInt(lengthInput, 10);
+    if (Number.isNaN(n)) return 24;
+    return Math.min(128, Math.max(8, n));
+  };
+
   const genPass = () => {
+    const length = clampedLength();
+    setLengthInput(String(length));
     const chars =
       "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+";
     const buf = new Uint32Array(length);
@@ -599,8 +607,9 @@ function PasswordUuid() {
               type="number"
               min="8"
               max="128"
-              value={length}
-              onChange={(e) => setLength(Math.max(8, Number(e.target.value)))}
+              value={lengthInput}
+              onChange={(e) => setLengthInput(e.target.value.replace(/[^0-9]/g, ""))}
+              onBlur={() => setLengthInput(String(clampedLength()))}
               className="w-16 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-mono text-xs text-zinc-200"
             />
           </div>
@@ -651,31 +660,45 @@ function PasswordUuid() {
 function UrlBase64() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"url" | "base64">("url");
+  const [direction, setDirection] = useState<"encode" | "decode">("encode");
 
   const output = useMemo(() => {
+    if (!input) return "";
     try {
-      return mode === "url"
-        ? encodeURIComponent(input)
-        : btoa(unescape(encodeURIComponent(input)));
+      if (mode === "url") {
+        return direction === "encode" ? encodeURIComponent(input) : decodeURIComponent(input);
+      }
+      return direction === "encode"
+        ? btoa(unescape(encodeURIComponent(input)))
+        : decodeURIComponent(escape(atob(input.replace(/\s/g, ""))));
     } catch {
-      return "Encoding failed on current codepoints.";
+      return direction === "encode"
+        ? "Encoding failed on current codepoints."
+        : mode === "url"
+          ? "Decoding failed: that is not valid percent-encoded text (check for stray % signs)."
+          : "Decoding failed: that is not valid Base64 (check the characters and padding).";
     }
-  }, [input, mode]);
+  }, [input, mode, direction]);
+
+  const pill = (active: boolean) =>
+    `rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-all ${
+      active
+        ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
+        : "bg-zinc-800/60 text-zinc-400 border border-zinc-800"
+    }`;
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {(["url", "base64"] as const).map((m) => (
-          <button
-            key={m}
-            onClick={() => setMode(m)}
-            className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-all ${
-              mode === m
-                ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
-                : "bg-zinc-800/60 text-zinc-400 border border-zinc-800"
-            }`}
-          >
-            {m === "url" ? "URL Percent-Encode" : "RFC 4648 Base64"}
+          <button key={m} onClick={() => setMode(m)} className={pill(mode === m)}>
+            {m === "url" ? "URL Percent" : "RFC 4648 Base64"}
+          </button>
+        ))}
+        <span className="mx-1 hidden h-6 w-px bg-zinc-800 sm:block" />
+        {(["encode", "decode"] as const).map((d) => (
+          <button key={d} onClick={() => setDirection(d)} className={pill(direction === d)}>
+            {d === "encode" ? "Encode" : "Decode"}
           </button>
         ))}
       </div>
@@ -683,7 +706,8 @@ function UrlBase64() {
         input={input}
         setInput={setInput}
         output={output}
-        placeholder="Raw string to encode..."
+        placeholder={direction === "encode" ? "Raw string to encode..." : mode === "url" ? "Percent-encoded string to decode..." : "Base64 string to decode..."}
+        outputTitle={direction === "encode" ? "Encoded Output" : "Decoded Output"}
       />
     </div>
   );
@@ -986,43 +1010,122 @@ function RegexTester() {
 function CaseConverter() {
   const [input, setInput] = useState("developer_toolbox_modern_utility");
 
-  const results = useMemo(() => {
+  const variants = useMemo(() => {
     const raw = input.trim();
-    if (!raw) return "";
+    if (!raw) return [] as { name: string; value: string }[];
     const words = raw
       .replace(/([a-z])([A-Z])/g, "$1 $2")
       .replace(/[_-]+/g, " ")
-      .split(/\s+/);
-
-    const camel = words
-      .map((w, i) =>
-        i === 0
-          ? w.toLowerCase()
-          : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
-      )
-      .join("");
-    const kebab = words.map((w) => w.toLowerCase()).join("-");
-    const snake = words.map((w) => w.toLowerCase()).join("_");
-    const constant = words.map((w) => w.toUpperCase()).join("_");
-    const pascal = words
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-      .join("");
-
-    return `camelCase:   ${camel}\nkebab-case:  ${kebab}\nsnake_case:  ${snake}\nSCREAMING:   ${constant}\nPascalCase:  ${pascal}`;
+      .split(/\s+/)
+      .filter(Boolean);
+    const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    const spaced = words.map((w) => w.toLowerCase()).join(" ");
+    return [
+      { name: "camelCase", value: words.map((w, i) => (i === 0 ? w.toLowerCase() : cap(w))).join("") },
+      { name: "PascalCase", value: words.map(cap).join("") },
+      { name: "snake_case", value: words.map((w) => w.toLowerCase()).join("_") },
+      { name: "SCREAMING_SNAKE_CASE", value: words.map((w) => w.toUpperCase()).join("_") },
+      { name: "kebab-case", value: words.map((w) => w.toLowerCase()).join("-") },
+      { name: "Title Case", value: words.map(cap).join(" ") },
+      { name: "Sentence case", value: spaced.charAt(0).toUpperCase() + spaced.slice(1) },
+      { name: "UPPERCASE", value: raw.toUpperCase() },
+      { name: "lowercase", value: raw.toLowerCase() },
+    ];
   }, [input]);
 
   return (
-    <TwoPaneLayout
-      input={input}
-      setInput={setInput}
-      output={results}
-      placeholder="Type text in any casing..."
-      outputTitle="Transformed Casings"
-    />
+    <div className="grid gap-6 lg:grid-cols-2">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <label className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Source Buffer
+          </label>
+          <span className="font-mono text-[11px] text-zinc-600">{input.length} chars</span>
+        </div>
+        <CodeEditor value={input} onChange={setInput} placeholder="Type text in any casing..." />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          Transformed Casings
+        </label>
+        <div className="flex flex-col divide-y divide-zinc-800 rounded-xl border border-zinc-800 bg-[#121316]">
+          {variants.length === 0 && (
+            <span className="p-4 font-mono text-xs text-zinc-600">Output will appear here...</span>
+          )}
+          {variants.map((v) => (
+            <div key={v.name} className="flex items-center gap-3 px-4 py-2.5">
+              <span className="w-40 shrink-0 font-mono text-[11px] text-zinc-500">{v.name}</span>
+              <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-200" title={v.value}>
+                {v.value}
+              </span>
+              <CopyButton value={v.value} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
 // 10. Color Converter
+function hslToHex(h: number, s: number, l: number): string {
+  const sn = s / 100;
+  const ln = l / 100;
+  const c = (1 - Math.abs(2 * ln - 1)) * sn;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = ln - c / 2;
+  let rgb = [0, 0, 0];
+  if (h < 60) rgb = [c, x, 0];
+  else if (h < 120) rgb = [x, c, 0];
+  else if (h < 180) rgb = [0, c, x];
+  else if (h < 240) rgb = [0, x, c];
+  else if (h < 300) rgb = [x, 0, c];
+  else rgb = [c, 0, x];
+  const to = (v: number) =>
+    Math.round((v + m) * 255)
+      .toString(16)
+      .padStart(2, "0");
+  return `#${rgb.map(to).join("")}`;
+}
+
+function ColorField({
+  label,
+  value,
+  onCommit,
+  hint,
+}: {
+  label: string;
+  value: string;
+  onCommit: (text: string) => boolean;
+  hint: string;
+}) {
+  const [text, setText] = useState(value);
+  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    if (!focused) setText(value);
+  }, [value, focused]);
+  return (
+    <label className="flex items-center gap-3">
+      <span className="w-10 shrink-0 font-mono text-[11px] text-zinc-500">{label}</span>
+      <input
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          onCommit(e.target.value);
+        }}
+        onFocus={() => setFocused(true)}
+        onBlur={() => {
+          setFocused(false);
+          setText(value);
+        }}
+        placeholder={hint}
+        spellCheck={false}
+        className="w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 font-mono text-xs text-zinc-200 outline-none focus:border-blue-500/40"
+      />
+    </label>
+  );
+}
+
 function ColorConverter() {
   const [color, setColor] = useState("#2563eb");
   const hex = color.replace("#", "");
@@ -1048,9 +1151,44 @@ function ColorConverter() {
     else if (max === g) h = ((b - r) / d + 2) / 6;
     else h = ((r - g) / d + 4) / 6;
   }
-  const hsl = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+  const hslNums = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+  const hsl = `hsl(${hslNums[0]}, ${hslNums[1]}%, ${hslNums[2]}%)`;
 
   const output = `HEX: #${hex.toUpperCase()}\nRGB: rgb(${rgb.join(", ")})\nHSL: ${hsl}\nCSS: color: #${hex};`;
+
+  const commitHex = (text: string) => {
+    const t = text.trim().replace(/^#/, "");
+    if (/^[0-9a-fA-F]{6}$/.test(t)) {
+      setColor(`#${t.toLowerCase()}`);
+      return true;
+    }
+    if (/^[0-9a-fA-F]{3}$/.test(t)) {
+      setColor(`#${t.split("").map((c) => c + c).join("").toLowerCase()}`);
+      return true;
+    }
+    return false;
+  };
+  const commitRgb = (text: string) => {
+    const parts = text.replace(/rgb\(|\)/gi, "").split(/[,\s]+/).filter(Boolean).map(Number);
+    if (parts.length === 3 && parts.every((v) => Number.isInteger(v) && v >= 0 && v <= 255)) {
+      setColor(`#${parts.map((v) => v.toString(16).padStart(2, "0")).join("")}`);
+      return true;
+    }
+    return false;
+  };
+  const commitHsl = (text: string) => {
+    const parts = text.replace(/hsl\(|\)|%/gi, "").split(/[,\s]+/).filter(Boolean).map(Number);
+    if (
+      parts.length === 3 &&
+      parts[0] >= 0 && parts[0] <= 360 &&
+      parts[1] >= 0 && parts[1] <= 100 &&
+      parts[2] >= 0 && parts[2] <= 100
+    ) {
+      setColor(hslToHex(parts[0], parts[1], parts[2]));
+      return true;
+    }
+    return false;
+  };
 
   return (
     <div className="flex flex-col sm:flex-row items-start gap-6">
@@ -1066,9 +1204,14 @@ function ColorConverter() {
       <div className="flex-1 w-full space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase text-zinc-400">
-            Color Formats
+            Color Formats — type in any field
           </span>
           <CopyButton value={output} />
+        </div>
+        <div className="space-y-2">
+          <ColorField label="HEX" value={`#${hex.toUpperCase()}`} onCommit={commitHex} hint="#3B82F6" />
+          <ColorField label="RGB" value={rgb.join(", ")} onCommit={commitRgb} hint="59, 130, 246" />
+          <ColorField label="HSL" value={`${hslNums[0]}, ${hslNums[1]}%, ${hslNums[2]}%`} onCommit={commitHsl} hint="217, 91%, 60%" />
         </div>
         <pre className="rounded-xl border border-zinc-800 bg-[#121316] p-4 font-mono text-xs leading-relaxed text-zinc-200">
           {output}
