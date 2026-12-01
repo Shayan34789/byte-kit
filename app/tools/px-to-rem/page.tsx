@@ -8,7 +8,7 @@ import { siteUrl, StructuredData } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "PX to REM Converter",
   description:
-    "Convert CSS pixel values to rem units with a customizable root font size, entirely in your browser.",
+    "Convert CSS pixels to rem units with a custom root font size. Get exact rem values for responsive, accessible layouts in one click — free, instant, no sign-up.",
   keywords: ["PX to REM", "CSS converter", "REM converter", "CSS units"],
   alternates: {
     canonical: `${siteUrl}/tools/px-to-rem`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PX to REM Converter · Byte-Kit",
     description:
-      "Convert CSS pixel values to rem units with a customizable root font size, entirely in your browser.",
+      "Convert CSS pixels to rem units with a custom root font size. Get exact rem values for responsive, accessible layouts in one click — free, instant, no sign-up.",
     url: `${siteUrl}/tools/px-to-rem`,
     images: [
       {

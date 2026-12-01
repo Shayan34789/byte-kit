@@ -40,7 +40,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "json-formatter",
     title: "JSON Formatter & Validator",
-    description: "Format, validate, beautify, and minify JSON online in your browser.",
+    description: "Format, validate, beautify and minify JSON online. Get readable output and precise error locations for broken JSON — free, private, and entirely in your browser.",
     category: "Formatter",
     iconName: "BracketsCurly",
     implemented: true,
@@ -54,7 +54,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "px-to-rem",
     title: "PX to REM Converter",
-    description: "Convert CSS pixels to rem units with a customizable root font size.",
+    description: "Convert CSS pixels to rem units with a custom root font size. Get exact rem values for responsive, accessible layouts in one click — free, instant, no sign-up.",
     category: "CSS",
     iconName: "TextT",
     implemented: true,
@@ -68,7 +68,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "json-yaml-csv",
     title: "JSON / YAML / CSV",
-    description: "Convert JSON data to YAML or CSV format directly in your browser.",
+    description: "Convert JSON to YAML or CSV — and arrays of objects to clean tables — directly in your browser. Paste your data, pick the format, copy or download the result free.",
     category: "Converter",
     iconName: "FileJs",
     implemented: true,
@@ -81,7 +81,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "glassmorphism-generator",
     title: "Glassmorphism Generator",
-    description: "Generate customizable glassmorphism CSS with live visual preview.",
+    description: "Generate frosted-glass CSS with a live preview. Tune blur, opacity and tint, watch the glass panel update in real time, then copy production-ready CSS for your site.",
     category: "CSS",
     iconName: "Drop",
     implemented: true,
@@ -95,7 +95,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "box-shadow-generator",
     title: "Box Shadow Generator",
-    description: "Generate and customize CSS box shadows with live preview and copy-ready code.",
+    description: "Create soft, realistic CSS box shadows with a live preview. Adjust blur, opacity and color, then copy the exact box-shadow declaration for cards, modals and menus.",
     category: "CSS",
     iconName: "StackSimple",
     implemented: true,
@@ -108,7 +108,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "llm-token-counter",
     title: "LLM Token Counter",
-    description: "Estimate LLM token counts for prompts and text with a local browser tool.",
+    description: "Estimate how many tokens your text uses in large language models. Paste a prompt to see token, character and word counts before you send it to an AI API — free.",
     category: "AI",
     iconName: "BracketsAngle",
     implemented: true,
@@ -121,7 +121,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "invisible-character-cleaner",
     title: "Invisible Character Cleaner",
-    description: "Detect and remove zero-width and hidden Unicode characters from text.",
+    description: "Detect and remove zero-width spaces and other hidden Unicode characters from copied text. See exactly what was stripped and copy clean text — free in your browser.",
     category: "AI",
     iconName: "MagnifyingGlass",
     implemented: true,
@@ -135,7 +135,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "jwt-decoder",
     title: "JWT Decoder Online",
-    description: "Decode JWT headers and payloads locally without sending tokens to a server.",
+    description: "Decode JWT headers and payloads instantly, entirely on your device. Inspect claims, expiry and algorithm details without sending your token to any server — free.",
     category: "Security",
     iconName: "Key",
     implemented: true,
@@ -148,7 +148,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "password-uuid-generator",
     title: "Password & UUID Generator",
-    description: "Generate secure passwords and UUID v4 identifiers with browser cryptography.",
+    description: "Generate strong random passwords and RFC 4122 UUID v4 identifiers using browser cryptography. Set the length, generate, and copy — nothing ever leaves your device.",
     category: "Generator",
     iconName: "LockSimple",
     implemented: true,
@@ -162,7 +162,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "image-svg-converter",
     title: "Image & SVG Converter",
-    description: "Convert PNG, JPG, WebP, and SVG images locally using browser Canvas APIs.",
+    description: "Convert images between PNG, JPG and WebP — and rasterize SVG artwork — locally with Canvas. No uploads and no server file-size limits. Completely free and private.",
     category: "Image",
     iconName: "Image",
     implemented: true,
@@ -176,7 +176,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "url-base64",
     title: "URL & Base64 Encoder",
-    description: "Encode and decode URL strings and Base64 text locally in your browser.",
+    description: "Encode and decode URL percent-encoding and Base64 text in both directions. Paste a string or an encoded value and convert it locally — free, fast, and private.",
     category: "Encoding",
     iconName: "Link",
     implemented: true,
@@ -189,7 +189,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "regex-tester",
     title: "Regex Tester",
-    description: "Test regular expressions with live matches, flags, and instant feedback.",
+    description: "Test regular expressions with live match highlighting, capture groups and a plain-English explanation of your pattern. Debug regex safely in your browser — free.",
     category: "Debugging",
     iconName: "Terminal",
     implemented: true,
@@ -202,7 +202,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "case-converter",
     title: "Case Converter",
-    description: "Convert text between sentence case, title case, lowercase, and uppercase styles.",
+    description: "Convert text between camelCase, PascalCase, snake_case, kebab-case, Title Case, sentence case, UPPERCASE and lowercase — each variant in its own row, ready to copy.",
     category: "Text",
     iconName: "TextAa",
     implemented: true,
@@ -215,7 +215,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "color-converter",
     title: "Color Converter",
-    description: "Convert HEX colors to RGB and generate copy-ready CSS color values.",
+    description: "Convert colors between HEX, RGB and HSL by typing in any field or picking a swatch. Get matching values and a ready-to-paste CSS declaration — free in your browser.",
     category: "Color",
     iconName: "Palette",
     implemented: true,
@@ -228,7 +228,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "html-entity-encoder",
     title: "HTML Entity Encode Online",
-    description: "Encode special characters as HTML entities for safer markup and text handling.",
+    description: "Encode special characters as HTML entities — or decode them back — for safer markup, emails and templates. Paste your text and copy the escaped result instantly.",
     category: "Encoding",
     iconName: "Code",
     implemented: true,
@@ -241,7 +241,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "prompt-template-generator",
     title: "Prompt Template Generator",
-    description: "Create reusable structured prompts for AI and LLM workflows.",
+    description: "Build reusable structured prompts for AI workflows. Pick a role, set the task and constraints, and copy a ready-to-use prompt template for ChatGPT, Claude and more.",
     category: "AI",
     iconName: "Sparkle",
     implemented: true,
@@ -254,7 +254,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "batch-image-converter",
     title: "Batch Image Converter",
-    description: "Convert many images at once to PNG, JPG, or WebP and download them as a ZIP.",
+    description: "Convert many images at once to PNG, JPG or WebP with a quality slider, then download everything as one ZIP. Files are processed locally and never uploaded — free.",
     category: "Image",
     iconName: "Images",
     implemented: true,
@@ -268,7 +268,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "image-compressor",
     title: "Image Compressor",
-    description: "Shrink image file sizes with quality and resize controls, right in your browser.",
+    description: "Compress images with quality and maximum-size controls and see the savings before you download. Shrink JPG, PNG and WebP files locally in your browser — free.",
     category: "Image",
     iconName: "FileImage",
     implemented: true,
@@ -282,7 +282,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "heic-converter",
     title: "HEIC Converter",
-    description: "Convert iPhone HEIC/HEIF photos to JPG, PNG, or WebP locally.",
+    description: "Convert iPhone HEIC and HEIF photos to JPG, PNG or WebP right in your browser. No uploads and no apps to install — your photos stay on your device, always private.",
     category: "Image",
     iconName: "FileImage",
     implemented: true,
@@ -296,7 +296,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "avif-converter",
     title: "AVIF Converter",
-    description: "Convert images to and from the modern AVIF format in your browser.",
+    description: "Convert images to and from the modern AVIF format for smaller files at the same quality. Pick a quality level and download — processed locally in your browser.",
     category: "Image",
     iconName: "Image",
     implemented: true,
@@ -310,7 +310,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "image-to-base64",
     title: "Image to Base64",
-    description: "Encode any image as a Base64 data URI for embedding in CSS or HTML.",
+    description: "Encode any image as a Base64 data URI you can paste straight into CSS, HTML or JSON. See the character count and copy the full string — free and fully client-side.",
     category: "Encoding",
     iconName: "Code",
     implemented: true,
@@ -323,7 +323,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "exif-remover",
     title: "EXIF Remover",
-    description: "Strip hidden location and device metadata from photos before sharing.",
+    description: "Strip GPS location, camera and device metadata from photos before you share them. Drop a photo, clean it, and download a private copy — nothing is uploaded, ever.",
     category: "Security",
     iconName: "ShieldCheck",
     implemented: true,
@@ -337,7 +337,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "svg-optimizer",
     title: "SVG Optimizer",
-    description: "Minify SVG markup by removing comments, whitespace, and editor cruft.",
+    description: "Minify SVG files by removing comments, metadata, editor namespaces and excess whitespace. See the byte savings and download a leaner SVG — free and client-side.",
     category: "Image",
     iconName: "Code",
     implemented: true,
@@ -351,7 +351,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "favicon-generator",
     title: "Favicon Generator",
-    description: "Turn one image into a multi-size favicon.ico plus PNG icons.",
+    description: "Turn one image into a complete favicon set: a multi-size favicon.ico plus 16, 32 and 48px PNG icons. Generate and download everything in seconds, free in browser.",
     category: "Generator",
     iconName: "Star",
     implemented: true,
@@ -365,7 +365,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "sql-formatter",
     title: "SQL Formatter & Minifier",
-    description: "Format and minify SQL queries for PostgreSQL, MySQL, SQLite, and BigQuery.",
+    description: "Format and minify SQL for PostgreSQL, MySQL, SQLite and BigQuery with dialect-aware keyword casing. Paste a messy query and get clean, readable SQL in one click.",
     category: "Formatter",
     iconName: "Database",
     implemented: true,
@@ -379,7 +379,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "curl-converter",
     title: "cURL to Code Generator",
-    description: "Convert curl commands into JavaScript, Python, Go, or PHP code instantly.",
+    description: "Convert cURL commands into JavaScript fetch, Python requests, Go or PHP code. Paste a cURL from your browser dev tools and get runnable code instantly — free.",
     category: "Converter",
     iconName: "Terminal",
     implemented: true,
@@ -393,7 +393,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "git-command-builder",
     title: "Git Command Builder",
-    description: "Build exact Git commands for undoing, rebasing, stashing, and cherry-picking.",
+    description: "Build exact Git commands without memorizing flags. Choose an operation — undo, rebase, stash, cherry-pick — add the details, and copy the finished command free.",
     category: "Debugging",
     iconName: "GitBranch",
     implemented: true,
@@ -407,7 +407,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "hash-generator",
     title: "HMAC & Hash Generator",
-    description: "Generate SHA-256, SHA-512, MD5, and HMAC hashes locally with WebCrypto.",
+    description: "Generate MD5, SHA-256 and SHA-512 hashes plus HMAC signatures with hex or Base64 output, computed locally with WebCrypto. Your text never leaves the browser.",
     category: "Security",
     iconName: "Hash",
     implemented: true,
@@ -421,7 +421,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "bcrypt-tester",
     title: "Bcrypt Hash Tester",
-    description: "Hash passwords and verify them against bcrypt or Argon2id hashes, client-side.",
+    description: "Hash passwords with bcrypt or Argon2id and verify a password against an existing hash, all client-side. Tune the cost and see generation time before you ship.",
     category: "Security",
     iconName: "ShieldCheck",
     implemented: true,
@@ -435,7 +435,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "tailwind-css-converter",
     title: "Tailwind ↔ CSS Converter",
-    description: "Convert common CSS declarations to Tailwind classes and back again.",
+    description: "Convert plain CSS declarations to Tailwind utility classes — and Tailwind classes back to CSS. Paste spacing, color or layout code and translate it instantly.",
     category: "CSS",
     iconName: "ArrowsLeftRight",
     implemented: true,
@@ -449,7 +449,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "svg-to-component",
     title: "SVG to React Component",
-    description: "Turn SVG markup into a typed TypeScript React component or Vue SFC.",
+    description: "Turn raw SVG markup into a typed TypeScript React component or a Vue single-file component. Set the component name, strip fixed sizes, and copy production code.",
     category: "Converter",
     iconName: "Code",
     implemented: true,
@@ -463,7 +463,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "gradient-generator",
     title: "CSS Gradient Generator",
-    description: "Design multi-stop linear, radial, and mesh-style gradients with live preview.",
+    description: "Design multi-stop linear and radial CSS gradients with a live preview. Add stops, drag positions, switch direction, then copy the finished background CSS free.",
     category: "CSS",
     iconName: "Palette",
     implemented: true,
@@ -477,7 +477,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "json-to-typescript",
     title: "JSON to TypeScript",
-    description: "Generate clean TypeScript interfaces from JSON data or JSON Schema.",
+    description: "Generate clean TypeScript interfaces or type aliases from JSON data or JSON Schema. Paste a sample payload and get typed definitions with optional fields marked.",
     category: "Converter",
     iconName: "BracketsCurly",
     implemented: true,

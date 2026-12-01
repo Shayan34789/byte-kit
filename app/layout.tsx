@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · Byte-Kit",
   },
   description:
-    "Free online developer tools for JSON, CSS, JWT, Base64, regex and image workflows. Fast, private, processed locally.",
+    "Free online developer tools for JSON, CSS, JWT, Base64, regex, color and image workflows — format, encode, decode, generate and convert, privately in your browser.",
   applicationName: "Byte-Kit",
   metadataBase: new URL(siteUrl),
   keywords: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "Byte-Kit",
     title: "Byte-Kit — Free Private Developer Tools",
     description:
-      "Free online tools for JSON, CSS, JWT, Base64, regex, color, image, and text workflows. Private browser-based processing.",
+      "Free online developer tools for JSON, CSS, JWT, Base64, regex, color and image workflows — format, encode, decode, generate and convert, privately in your browser.",
     images: [
       {
         url: `${siteUrl}/og-image.png`,
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Byte-Kit — Free Private Developer Tools",
     description:
-      "Free browser-based developer tools for formatting, encoding, decoding, conversion, and generation with no uploads.",
+      "Free browser-based developer tools for formatting, encoding, decoding, conversion and generation. No uploads, no sign-up — everything runs locally in your browser.",
     images: ["/og-image.png"],
   },
 };

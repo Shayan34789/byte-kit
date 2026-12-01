@@ -8,7 +8,7 @@ import { siteUrl, StructuredData } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "JSON Formatter & Validator",
   description:
-    "Format, validate, beautify, and minify JSON locally in your browser with instant results.",
+    "Format, validate, beautify and minify JSON online. Get readable output and precise error locations for broken JSON — free, private, and entirely in your browser.",
   keywords: ["JSON formatter", "JSON validator", "JSON beautifier", "JSON minifier"],
   alternates: {
     canonical: `${siteUrl}/tools/json-formatter`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "JSON Formatter & Validator · Byte-Kit",
     description:
-      "Format, validate, beautify, and minify JSON locally in your browser with instant results.",
+      "Format, validate, beautify and minify JSON online. Get readable output and precise error locations for broken JSON — free, private, and entirely in your browser.",
     url: `${siteUrl}/tools/json-formatter`,
     images: [
       {

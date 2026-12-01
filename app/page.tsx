@@ -7,7 +7,7 @@ import { faqs } from "@/lib/faq";
 export const metadata: Metadata = {
   title: "Free Private Developer Tools",
   description:
-    "Free online developer tools for JSON, CSS, JWT, Base64, regex, color and image workflows. Private — everything runs in your browser.",
+    "Free online developer tools for JSON, CSS, JWT, Base64, regex, color and image workflows — format, encode, decode, generate and convert, privately in your browser.",
   alternates: {
     canonical: siteUrl,
   },
