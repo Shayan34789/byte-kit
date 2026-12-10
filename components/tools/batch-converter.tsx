@@ -157,7 +157,7 @@ export function BatchConverter() {
           <button
             onClick={convertAll}
             disabled={running || jobs.length === 0}
-            className="rounded-lg border border-blue-500/40 bg-blue-500/20 px-4 py-1.5 font-mono text-xs font-semibold text-blue-300 transition-all hover:bg-blue-500/30 disabled:opacity-40"
+            className="rounded-lg border border-blue-500/40 bg-blue-500/20 px-4 py-1.5 font-mono text-xs font-semibold text-blue-300 transition-all hover:bg-blue-500/30 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:bg-zinc-800 disabled:text-zinc-400 disabled:hover:bg-zinc-800"
           >
             {running ? "Converting…" : `Convert ${jobs.length} file${jobs.length === 1 ? "" : "s"}`}
           </button>

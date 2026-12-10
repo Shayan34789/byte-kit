@@ -257,6 +257,9 @@ function CssGenerator({ shadow = false }: { shadow?: boolean }) {
   const [blur, setBlur] = useState(shadow ? "24" : "16");
   const [opacity, setOpacity] = useState(shadow ? "0.35" : "0.2");
   const [color, setColor] = useState(shadow ? "#000000" : "#ffffff");
+  // Shadow preview defaults to a light surface so the default black
+  // shadow is visible; glass keeps its coloured gradient backdrop.
+  const [previewDark, setPreviewDark] = useState(false);
   const [r, g, b] = hexToRgb(color);
 
   const css = shadow
@@ -315,13 +318,43 @@ function CssGenerator({ shadow = false }: { shadow?: boolean }) {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-zinc-800 bg-gradient-to-tr from-blue-950 via-zinc-900 to-emerald-950 p-8">
+        {shadow && (
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-zinc-400">Preview background</span>
+            {(["light", "dark"] as const).map((mode) => (
+              <button
+                key={mode}
+                onClick={() => setPreviewDark(mode === "dark")}
+                className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium capitalize transition-all ${
+                  previewDark === (mode === "dark")
+                    ? "border border-blue-500/40 bg-blue-500/20 text-blue-300"
+                    : "border border-zinc-800 bg-zinc-800/60 text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+        )}
+        <div
+          className={`flex min-h-[160px] items-center justify-center rounded-xl border border-zinc-800 p-8 ${
+            shadow && !previewDark
+              ? ""
+              : "bg-gradient-to-tr from-blue-950 via-zinc-900 to-emerald-950"
+          }`}
+          style={shadow && !previewDark ? { backgroundColor: "#f1f5f9" } : undefined}
+        >
           <div
-            className="flex h-24 w-48 items-center justify-center rounded-xl text-center font-mono text-xs font-semibold text-white transition-all"
+            className="flex h-24 w-48 items-center justify-center rounded-xl text-center font-mono text-xs font-semibold transition-all"
             style={
               shadow
-                ? { boxShadow: `0 12px ${blur}px rgba(${r}, ${g}, ${b}, ${opacity})`, backgroundColor: "#1e2025" }
+                ? {
+                    boxShadow: `0 12px ${blur}px rgba(${r}, ${g}, ${b}, ${opacity})`,
+                    backgroundColor: previewDark ? "#1e2025" : "#ffffff",
+                    color: previewDark ? "#ffffff" : "#111827",
+                  }
                 : {
+                    color: "#ffffff",
                     backgroundColor: `rgba(${r}, ${g}, ${b}, ${opacity})`,
                     backdropFilter: `blur(${blur}px)`,
                     WebkitBackdropFilter: `blur(${blur}px)`,

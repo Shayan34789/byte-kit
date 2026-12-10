@@ -200,7 +200,7 @@ export function BcryptTester() {
           <button
             onClick={doHash}
             disabled={busy}
-            className="rounded-lg border border-blue-500/40 bg-blue-500/20 px-4 py-2 font-mono text-xs font-semibold text-blue-300 hover:bg-blue-500/30 active:scale-[0.98] transition-all disabled:opacity-50"
+            className="rounded-lg border border-blue-500/40 bg-blue-500/20 px-4 py-2 font-mono text-xs font-semibold text-blue-300 hover:bg-blue-500/30 active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:border-zinc-700 disabled:bg-zinc-800 disabled:text-zinc-400 disabled:hover:bg-zinc-800"
           >
             {busy ? "Working…" : "Generate hash"}
           </button>
@@ -235,7 +235,7 @@ export function BcryptTester() {
           <button
             onClick={doVerify}
             disabled={busy}
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 font-mono text-xs font-semibold text-zinc-200 hover:border-zinc-600 active:scale-[0.98] transition-all disabled:opacity-50"
+            className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 font-mono text-xs font-semibold text-zinc-200 hover:border-zinc-600 active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:border-zinc-700 disabled:bg-zinc-800 disabled:text-zinc-400 disabled:hover:bg-zinc-800"
           >
             {busy ? "Working…" : "Verify"}
           </button>

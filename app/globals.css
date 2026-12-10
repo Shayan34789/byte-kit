@@ -163,6 +163,20 @@ html.theme-light [class*="border-blue-500/40"] {
   border-color: rgba(37, 99, 235, 0.3) !important;
 }
 
+/* Disabled buttons: the !important light remaps above would otherwise
+   keep the pale-blue fill/text, which was near-unreadable at reduced
+   opacity. Neutral slate on light grey in light theme; dark theme
+   gets the same treatment from disabled: classes on the buttons. */
+button:disabled {
+  cursor: not-allowed;
+}
+
+html.theme-light button:disabled {
+  background-color: #e8edf3 !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;

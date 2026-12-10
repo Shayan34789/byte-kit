@@ -27,6 +27,57 @@ const ATTR_MAP: Record<string, string> = {
   "xml:space": "xmlSpace",
 };
 
+// Re-indent markup one element per line. The old `\s{2,}` collapse
+// flattened children onto the <svg> line; this keeps the structure
+// readable in the generated component. Text-only elements stay inline.
+function formatSvg(svg: string): string {
+  const tokens = svg
+    .split(/(<[^>]+>)/g)
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const lines: string[] = [];
+  let depth = 0;
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    const pad = "  ".repeat(depth);
+    if (token.startsWith("</")) {
+      depth = Math.max(0, depth - 1);
+      lines.push("  ".repeat(depth) + token);
+    } else if (token.startsWith("<")) {
+      const selfClosing = token.endsWith("/>");
+      const name = token.match(/^<([a-zA-Z][\w:-]*)/)?.[1];
+      // <text>Hello</text> and empty <rect></rect> stay on one line.
+      if (!selfClosing && name && tokens[i + 1] === `</${name}>`) {
+        lines.push(`${pad}${token}${tokens[i + 1]}`);
+        i += 1;
+      } else if (
+        !selfClosing &&
+        name &&
+        tokens[i + 1] &&
+        !tokens[i + 1].startsWith("<") &&
+        tokens[i + 2] === `</${name}>`
+      ) {
+        lines.push(`${pad}${token}${tokens[i + 1]}${tokens[i + 2]}`);
+        i += 2;
+      } else {
+        lines.push(pad + token);
+        if (!selfClosing) depth++;
+      }
+    } else {
+      lines.push(pad + token);
+    }
+  }
+  return lines.join("\n");
+}
+
+function indentBlock(block: string, spaces: number): string {
+  const pad = " ".repeat(spaces);
+  return block
+    .split("\n")
+    .map((line) => pad + line)
+    .join("\n");
+}
+
 function toJsx(svg: string, stripSize: boolean): string {
   let out = svg.replace(/<\?xml[^>]*\?>/g, "").replace(/<!--[\s\S]*?-->/g, "").trim();
   out = out.replace(/([a-zA-Z-]+)="([^"]*)"/g, (m, name: string, value: string) => {
@@ -34,8 +85,8 @@ function toJsx(svg: string, stripSize: boolean): string {
     const mapped = ATTR_MAP[name] ?? (name.includes("-") ? name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()) : name);
     return `${mapped}="${value}"`;
   });
-  out = out.replace(/\s{2,}/g, " ").replace(/\s+>/g, ">");
-  return out;
+  out = out.replace(/[ \t]{2,}/g, " ").replace(/\s+>/g, ">");
+  return formatSvg(out);
 }
 
 // Vue templates use plain HTML attribute names (class, stroke-width, ...),
@@ -46,8 +97,8 @@ function toVue(svg: string, stripSize: boolean): string {
     out = out.replace(/<svg([^>]*?)\s+(width|height)="[^"]*"/g, "<svg$1");
     out = out.replace(/<svg([^>]*?)\s+(width|height)="[^"]*"/g, "<svg$1");
   }
-  out = out.replace(/\s{2,}/g, " ").replace(/\s+>/g, ">");
-  return out;
+  out = out.replace(/[ \t]{2,}/g, " ").replace(/\s+>/g, ">");
+  return formatSvg(out);
 }
 
 const SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
@@ -70,10 +121,10 @@ export function SvgToComponent() {
       const inner = jsx
         .replace(/^<svg/, "<svg {...props}")
         .replace(/<\/svg>\s*$/, "</svg>");
-      return `import type { SVGProps } from "react";\n\nexport function ${name}(props: SVGProps<SVGSVGElement>) {\n  return (\n    ${inner}\n  );\n}`;
+      return `import type { SVGProps } from "react";\n\nexport function ${name}(props: SVGProps<SVGSVGElement>) {\n  return (\n${indentBlock(inner, 4)}\n  );\n}`;
     }
     const vueSvg = toVue(input, stripSize);
-    return `<template>\n  ${vueSvg}\n</template>\n\n<script setup lang="ts">\n// Use as <${name} /> — pass class, width, height, or style as attributes.\n</script>`;
+    return `<template>\n${indentBlock(vueSvg, 2)}\n</template>\n\n<script setup lang="ts">\n// Use as <${name} /> — pass class, width, height, or style as attributes.\n</script>`;
   }, [input, target, componentName, stripSize]);
 
   const loadFile = (file: File | undefined) => {
