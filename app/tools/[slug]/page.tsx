@@ -22,7 +22,7 @@ export async function generateMetadata({
     return { title: "Tool not found" };
   }
 
-  const description = `${tool.description} Processed entirely in your browser with no uploads.`;
+  const description = tool.description;
 
   return {
     title: tool.title,

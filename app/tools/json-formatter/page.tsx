@@ -33,6 +33,33 @@ export default function JsonFormatterPage() {
   const content = toolContent["json-formatter"];
   return (
     <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "JSON Formatter & Validator",
+          url: `${siteUrl}/tools/json-formatter`,
+          description:
+            "Format, validate, beautify and minify JSON online. Get readable output and precise error locations for broken JSON — free, private, and entirely in your browser.",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Any",
+          browserRequirements: "Requires a modern web browser",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          isPartOf: { "@type": "WebSite", name: "Byte-Kit", url: siteUrl },
+        }}
+      />
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+            { "@type": "ListItem", position: 2, name: "Formatter tools", item: `${siteUrl}/?category=Formatter` },
+            { "@type": "ListItem", position: 3, name: "JSON Formatter & Validator", item: `${siteUrl}/tools/json-formatter` },
+          ],
+        }}
+      />
       {content && content.faqs.length > 0 && (
         <StructuredData
           data={{

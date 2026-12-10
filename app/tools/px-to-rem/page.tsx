@@ -33,6 +33,33 @@ export default function PxToRemPage() {
   const content = toolContent["px-to-rem"];
   return (
     <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "PX to REM Converter",
+          url: `${siteUrl}/tools/px-to-rem`,
+          description:
+            "Convert CSS pixels to rem units with a custom root font size. Get exact rem values for responsive, accessible layouts in one click — free, instant, no sign-up.",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Any",
+          browserRequirements: "Requires a modern web browser",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          isPartOf: { "@type": "WebSite", name: "Byte-Kit", url: siteUrl },
+        }}
+      />
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+            { "@type": "ListItem", position: 2, name: "CSS tools", item: `${siteUrl}/?category=CSS` },
+            { "@type": "ListItem", position: 3, name: "PX to REM Converter", item: `${siteUrl}/tools/px-to-rem` },
+          ],
+        }}
+      />
       {content && content.faqs.length > 0 && (
         <StructuredData
           data={{

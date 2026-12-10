@@ -9,37 +9,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: siteUrl,
+      url: `${siteUrl}/`,
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${siteUrl}/about`,
+      url: `${siteUrl}/about/`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${siteUrl}/contact`,
+      url: `${siteUrl}/contact/`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${siteUrl}/privacy`,
+      url: `${siteUrl}/privacy/`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${siteUrl}/terms`,
+      url: `${siteUrl}/terms/`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${siteUrl}/cookie-policy`,
+      url: `${siteUrl}/cookie-policy/`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...tools
       .filter((tool) => tool.implemented !== false)
       .map((tool) => ({
-        url: `${siteUrl}/tools/${tool.slug}`,
+        url: `${siteUrl}/tools/${tool.slug}/`,
         lastModified,
         changeFrequency: "monthly" as const,
         priority: 0.8,
