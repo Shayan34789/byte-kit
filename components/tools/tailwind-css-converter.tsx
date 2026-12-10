@@ -30,6 +30,8 @@ const FRACTIONS: Record<string, string> = {
 };
 
 function spacingClass(prefix: string, value: string): string | null {
+  if (value === "0") return `${prefix}-0`;
+  if (value === "auto" && prefix.startsWith("m")) return `${prefix}-auto`;
   const m = value.match(/^(-?)(\d+(?:\.\d+)?)px$/);
   if (m) {
     const px = Number(m[2]);
@@ -44,6 +46,29 @@ function spacingClass(prefix: string, value: string): string | null {
   return null;
 }
 
+// padding/margin shorthand: 1 value -> p-4, 2 -> py-4 px-6,
+// 3 -> pt-4 px-6 pb-2, 4 -> pt-4 pr-6 pb-2 pl-6 (collapses when equal).
+function spacingShorthand(base: "p" | "m", value: string): string[] | null {
+  const parts = value.split(/\s+/).filter(Boolean);
+  if (parts.length === 0 || parts.length > 4) return null;
+  const [top, right = top, bottom = top, left = right] = parts;
+  const sides: [string, string][] = [
+    [`${base}t`, top],
+    [`${base}r`, right],
+    [`${base}b`, bottom],
+    [`${base}l`, left],
+  ];
+  const converted = sides.map(([prefix, v]) => spacingClass(prefix, v));
+  if (converted.some((c) => c === null)) return null;
+  const [t, r, b, l] = converted as string[];
+  const swap = (cls: string, prefix: string) =>
+    cls.replace(new RegExp(`^(-?)${base}[trbl]-`), `$1${prefix}-`);
+  if (top === right && right === bottom && bottom === left) return [swap(t, base)];
+  if (top === bottom && right === left) return [swap(t, `${base}y`), swap(r, `${base}x`)];
+  if (right === left) return [t, swap(r, `${base}x`), b];
+  return [t, r, b, l];
+}
+
 function cssToTailwind(css: string): { classes: string; unmapped: string[] } {
   const classes: string[] = [];
   const unmapped: string[] = [];
@@ -56,6 +81,11 @@ function cssToTailwind(css: string): { classes: string; unmapped: string[] } {
     if (!val) continue;
     const push = (c: string | null) => {
       if (c) classes.push(c);
+      else unmapped.push(`${prop}: ${val}`);
+    };
+    const pushShorthand = (base: "p" | "m") => {
+      const result = spacingShorthand(base, val);
+      if (result) classes.push(...result);
       else unmapped.push(`${prop}: ${val}`);
     };
     switch (prop) {
@@ -74,17 +104,28 @@ function cssToTailwind(css: string): { classes: string; unmapped: string[] } {
       case "justify-content":
         push({ center: "justify-center", "flex-start": "justify-start", "flex-end": "justify-end", "space-between": "justify-between", "space-around": "justify-around", "space-evenly": "justify-evenly" }[val] ?? null);
         break;
-      case "margin": push(spacingClass("m", val)); break;
+      case "margin": pushShorthand("m"); break;
       case "margin-top": push(spacingClass("mt", val)); break;
       case "margin-right": push(spacingClass("mr", val)); break;
       case "margin-bottom": push(spacingClass("mb", val)); break;
       case "margin-left": push(spacingClass("ml", val)); break;
-      case "padding": push(spacingClass("p", val)); break;
+      case "padding": pushShorthand("p"); break;
       case "padding-top": push(spacingClass("pt", val)); break;
       case "padding-right": push(spacingClass("pr", val)); break;
       case "padding-bottom": push(spacingClass("pb", val)); break;
       case "padding-left": push(spacingClass("pl", val)); break;
-      case "gap": push(spacingClass("gap", val)); break;
+      case "gap": {
+        const parts = val.split(/\s+/).filter(Boolean);
+        if (parts.length === 2) {
+          const row = spacingClass("gap-y", parts[0]);
+          const col = spacingClass("gap-x", parts[1]);
+          if (row && col) classes.push(row, col);
+          else unmapped.push(`${prop}: ${val}`);
+        } else {
+          push(spacingClass("gap", val));
+        }
+        break;
+      }
       case "width":
         push(FRACTIONS[val] ? `w-${FRACTIONS[val]}` : spacingClass("w", val) ?? (val === "auto" ? "w-auto" : null));
         break;

@@ -57,15 +57,15 @@ export function PxToRem() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-[#121316] p-4 font-mono text-xs text-zinc-400">
         <div className="flex items-center gap-3">
           <span>Root Base Size:</span>
-          <div className="relative">
+          <div className="flex items-center gap-1.5">
             <input
               type="number"
               min="1"
               value={base}
               onChange={(e) => setBase(e.target.value)}
-              className="w-20 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-right font-mono text-xs text-zinc-200 outline-none"
+              className="w-24 shrink-0 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-right font-mono text-xs text-zinc-200 outline-none"
             />
-            <span className="ml-1 text-zinc-500">px</span>
+            <span className="shrink-0 text-zinc-500">px</span>
           </div>
         </div>
         <span className="text-[11px] text-zinc-500">

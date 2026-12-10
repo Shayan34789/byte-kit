@@ -92,9 +92,63 @@ html.theme-light [class*="border-zinc-800"] {
   border-color: #e2e8f0 !important;
 }
 
+html.theme-light [class*="text-blue-200"],
 html.theme-light [class*="text-blue-300"],
 html.theme-light [class*="text-blue-400"] {
   color: #1d4ed8 !important;
+}
+
+/* Secondary/toggle buttons use dark zinc fills in dark mode. Without a
+   light remap they stayed dark grey while their text was remapped dark,
+   giving dark-on-dark unreadable buttons. Exact-token (~=) selectors so
+   hover: variants are not matched as base backgrounds. */
+html.theme-light [class~="bg-zinc-800"] {
+  background-color: #e8edf3 !important;
+}
+
+html.theme-light [class~="bg-zinc-800/60"],
+html.theme-light [class~="bg-zinc-800/50"] {
+  background-color: rgba(226, 232, 240, 0.75) !important;
+}
+
+html.theme-light [class~="bg-zinc-900/80"],
+html.theme-light [class~="bg-zinc-900/60"],
+html.theme-light [class~="bg-zinc-900/40"] {
+  background-color: #f1f5f9 !important;
+}
+
+html.theme-light [class~="bg-zinc-950/95"],
+html.theme-light [class~="bg-zinc-950/40"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html.theme-light [class~="hover:bg-zinc-800"]:hover,
+html.theme-light [class~="hover:bg-zinc-800/60"]:hover,
+html.theme-light [class~="hover:bg-zinc-800/50"]:hover {
+  background-color: #dde5ee !important;
+}
+
+html.theme-light [class*="border-zinc-600"] {
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-light [class~="divide-zinc-800"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Status colours tuned for dark backgrounds are too pale on white. */
+html.theme-light [class*="text-rose-300"],
+html.theme-light [class*="text-rose-400"] {
+  color: #be123c !important;
+}
+
+html.theme-light [class*="text-amber-300"],
+html.theme-light [class*="text-amber-400"] {
+  color: #b45309 !important;
+}
+
+html.theme-light [class*="text-emerald-400"] {
+  color: #047857 !important;
 }
 
 html.theme-light [class*="bg-blue-500/10"],

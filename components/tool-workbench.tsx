@@ -317,7 +317,7 @@ function CssGenerator({ shadow = false }: { shadow?: boolean }) {
       <div className="flex flex-col gap-4">
         <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-zinc-800 bg-gradient-to-tr from-blue-950 via-zinc-900 to-emerald-950 p-8">
           <div
-            className="flex h-24 w-48 items-center justify-center rounded-xl text-center font-mono text-xs font-semibold text-zinc-100 transition-all"
+            className="flex h-24 w-48 items-center justify-center rounded-xl text-center font-mono text-xs font-semibold text-white transition-all"
             style={
               shadow
                 ? { boxShadow: `0 12px ${blur}px rgba(${r}, ${g}, ${b}, ${opacity})`, backgroundColor: "#1e2025" }
@@ -1054,8 +1054,8 @@ function CaseConverter() {
           )}
           {variants.map((v) => (
             <div key={v.name} className="flex items-center gap-3 px-4 py-2.5">
-              <span className="w-40 shrink-0 font-mono text-[11px] text-zinc-500">{v.name}</span>
-              <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-200" title={v.value}>
+              <span className="w-28 shrink-0 font-mono text-[11px] text-zinc-500 sm:w-36">{v.name}</span>
+              <span className="min-w-0 flex-1 break-all font-mono text-xs leading-relaxed text-zinc-200" title={v.value}>
                 {v.value}
               </span>
               <CopyButton value={v.value} />
@@ -1222,32 +1222,82 @@ function ColorConverter() {
 }
 
 // 11. HTML Entity Codec
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0",
+  copy: "©", reg: "®", trade: "™", hellip: "…", mdash: "—", ndash: "–",
+  lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»",
+  deg: "°", plusmn: "±", times: "×", divide: "÷", frac12: "½",
+  eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", ntilde: "ñ",
+  ouml: "ö", uuml: "ü", auml: "ä", szlig: "ß", euro: "€", pound: "£",
+  yen: "¥", cent: "¢", bull: "•", middot: "·", sect: "§", para: "¶",
+  dagger: "†", permil: "‰", larr: "←", uarr: "↑", rarr: "→", darr: "↓",
+  harr: "↔", check: "✓", cross: "✗", star: "★", heart: "♥",
+};
+
+function decodeEntities(text: string): string {
+  return text.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]+);/g, (whole, body: string) => {
+    if (body.startsWith("#x") || body.startsWith("#X")) {
+      const code = parseInt(body.slice(2), 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : whole;
+    }
+    if (body.startsWith("#")) {
+      const code = parseInt(body.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : whole;
+    }
+    return NAMED_ENTITIES[body] ?? whole;
+  });
+}
+
 function HtmlEncoder() {
   const [input, setInput] = useState('<div class="badge">&copy; 2026 Byte-Kit</div>');
+  const [direction, setDirection] = useState<"encode" | "decode">("encode");
   const output = useMemo(
     () =>
-      input.replace(
-        /[&<>"']/g,
-        (ch) =>
-          ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;",
-          }[ch] ?? ch)
-      ),
-    [input]
+      direction === "decode"
+        ? decodeEntities(input)
+        : input.replace(
+            /[&<>"']/g,
+            (ch) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              }[ch] ?? ch)
+          ),
+    [input, direction]
   );
 
+  const pill = (active: boolean) =>
+    `rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-all ${
+      active
+        ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
+        : "bg-zinc-800/60 text-zinc-400 border border-zinc-800"
+    }`;
+
   return (
-    <TwoPaneLayout
-      input={input}
-      setInput={setInput}
-      output={output}
-      placeholder="Paste HTML markup to escape..."
-      outputTitle="Escaped Markup"
-    />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <button onClick={() => setDirection("encode")} className={pill(direction === "encode")}>
+          Encode
+        </button>
+        <button onClick={() => setDirection("decode")} className={pill(direction === "decode")}>
+          Decode
+        </button>
+      </div>
+      <TwoPaneLayout
+        input={input}
+        setInput={setInput}
+        output={output}
+        placeholder={
+          direction === "encode"
+            ? "Paste HTML markup to escape..."
+            : "Paste entities to decode, e.g. &lt;div&gt; &amp;copy;..."
+        }
+        outputTitle={direction === "encode" ? "Escaped Markup" : "Decoded Text"}
+      />
+    </div>
   );
 }
 

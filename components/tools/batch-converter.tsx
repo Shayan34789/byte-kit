@@ -126,21 +126,27 @@ export function BatchConverter() {
             {f.toUpperCase()}
           </button>
         ))}
-        {format !== "png" && (
-          <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-            <span>Quality</span>
-            <input
-              type="range"
-              min="0.1"
-              max="1"
-              step="0.01"
-              value={quality}
-              onChange={(e) => setQuality(Number(e.target.value))}
-              className="w-24 accent-blue-400"
-            />
-            <span className="text-blue-400">{Math.round(quality * 100)}%</span>
-          </div>
-        )}
+        <div
+          className={`flex items-center gap-2 font-mono text-xs text-zinc-400 ${
+            format === "png" ? "opacity-50" : ""
+          }`}
+        >
+          <span>Quality</span>
+          <input
+            type="range"
+            min="0.1"
+            max="1"
+            step="0.01"
+            value={quality}
+            disabled={format === "png"}
+            onChange={(e) => setQuality(Number(e.target.value))}
+            className="w-24 accent-blue-400"
+            aria-label="Output quality"
+          />
+          <span className="text-blue-400">
+            {format === "png" ? "lossless" : `${Math.round(quality * 100)}%`}
+          </span>
+        </div>
         <div className="ml-auto flex gap-2">
           <button
             onClick={clearAll}

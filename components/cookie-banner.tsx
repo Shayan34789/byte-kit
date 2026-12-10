@@ -10,28 +10,37 @@ export function CookieBanner() {
   useEffect(() => {
     // Intentional: read localStorage after mount to avoid a hydration mismatch.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setVisible(window.localStorage.getItem(consentKey) !== "accepted");
+    setVisible(window.localStorage.getItem(consentKey) === null);
   }, []);
 
-  function acceptCookies() {
-    window.localStorage.setItem(consentKey, "accepted");
+  function choose(value: "accepted" | "rejected") {
+    window.localStorage.setItem(consentKey, value);
     setVisible(false);
   }
 
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/95 p-4 shadow-xl sm:flex-row sm:items-center sm:justify-between sm:px-5">
-      <p className="text-sm leading-6 text-zinc-300">
+    <div className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-col gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950/95 p-3 shadow-xl sm:inset-x-4 sm:bottom-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4 sm:px-5">
+      <p className="text-[13px] leading-5 text-zinc-300 sm:text-sm sm:leading-6">
         We use a small cookie to remember your preferences, plus privacy-friendly analytics to understand aggregate usage. No personal data is collected.
       </p>
-      <button
-        type="button"
-        onClick={acceptCookies}
-        className="shrink-0 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-white"
-      >
-        Accept
-      </button>
+      <div className="flex shrink-0 gap-2">
+        <button
+          type="button"
+          onClick={() => choose("rejected")}
+          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-1.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-600 sm:px-4 sm:py-2"
+        >
+          Necessary only
+        </button>
+        <button
+          type="button"
+          onClick={() => choose("accepted")}
+          className="rounded-lg bg-zinc-100 px-3.5 py-1.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-white sm:px-4 sm:py-2"
+        >
+          Accept
+        </button>
+      </div>
     </div>
   );
 }
