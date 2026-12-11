@@ -48,20 +48,21 @@ const sections = [
   {
     heading: "Cookies and local storage",
     body: [
-      "Byte-Kit does not use tracking cookies. Your browser's local storage is used for exactly two functional preferences, both kept on your device only:",
+      "Byte-Kit's own local storage is used for exactly two functional preferences, both kept on your device only. Google Analytics and Google AdSense may set their own cookies, as described under Third-party services below:",
     ],
     list: [
       "Theme preference (dark or light mode).",
       "Cookie-banner consent (so we don't show the notice again).",
     ],
     after: [
-      "Clearing your browser's site data removes these preferences. Nothing else is stored.",
+      "Clearing your browser's site data removes these preferences.",
     ],
   },
   {
     heading: "Third-party services",
     body: [
-      "One: Google Analytics, which helps us understand aggregate site usage. It is configured with IP anonymization and collects no personal information. Everything else is served as static files — no advertising networks, no external fonts or CDNs. The tools themselves run offline-capable in your browser.",
+      "Google Analytics helps us understand aggregate site usage. It is configured with IP anonymization and collects no personal information from the tools themselves.",
+      "This site may display ads served by Google AdSense. Google, as a third-party vendor, uses cookies — including the DART cookie — to serve ads based on your visit to this site and other sites on the internet. Google and its partners may also use advertising cookies to show ads based on your prior visits. You can opt out of personalized advertising in Google Ads Settings (adssettings.google.com), or opt out of third-party vendor cookies at aboutads.info. Ads never receive the text, files, or images you use in the tools — that data stays in your browser.",
     ],
   },
   {
@@ -124,7 +125,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-2 font-mono text-xs text-zinc-500">
-            Last updated: October 9, 2026
+            Last updated: December 11, 2026
           </p>
 
           <div className="mt-10 space-y-10">

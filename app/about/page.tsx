@@ -36,7 +36,7 @@ const sections = [
   {
     heading: "Why it exists",
     body: [
-      "Most online tools of this kind either require an account, send your data to a server, or bury the actual tool under advertising. Byte-Kit is built on the opposite idea: open a page, use the tool, close the tab. No sign-up, no uploads, no tracking beyond aggregate analytics — and no ads in the tools themselves.",
+      "Most online tools of this kind either require an account, send your data to a server, or bury the actual tool under advertising. Byte-Kit is built on the opposite idea: open a page, use the tool, close the tab. No sign-up and no uploads — your input stays on your device.",
     ],
   },
   {

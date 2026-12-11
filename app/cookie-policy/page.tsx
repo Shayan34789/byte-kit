@@ -30,7 +30,7 @@ const sections = [
   {
     heading: "The short version",
     body: [
-      "Byte-Kit does not run ads or sell data. It does use Google Analytics to understand aggregate usage (pages visited, device types) — analytics cookies are set by Google, collect no personal information, and IP addresses are anonymized. The tools themselves run locally in your browser; nothing you type or convert is sent to any server.",
+      "Byte-Kit does not sell data. It uses Google Analytics to understand aggregate usage (pages visited, device types), and this site may display ads served by Google AdSense. Google, as a third-party vendor, uses cookies — including the DART cookie — to serve ads based on your visit to this site and other sites. You can opt out of personalized advertising in Google Ads Settings (adssettings.google.com). The tools themselves run locally in your browser; nothing you type or convert is sent to any server or to advertisers.",
     ],
   },
   {
@@ -52,9 +52,8 @@ const sections = [
       "Byte-Kit does not use any of the following:",
     ],
     list: [
-      "Advertising or targeting cookies.",
       "Social media tracking pixels.",
-      "HTTP cookies set by a server — the site is served as static files and sets none.",
+      "HTTP cookies set by our server — the site is served as static files and sets none itself. Analytics and advertising cookies, when present, are set by Google as described above.",
     ],
   },
   {
@@ -118,7 +117,7 @@ export default function CookiePolicyPage() {
             Cookie Policy
           </h1>
           <p className="mt-2 font-mono text-xs text-zinc-500">
-            Last updated: October 9, 2026
+            Last updated: December 11, 2026
           </p>
 
           <div className="mt-10 space-y-10">
