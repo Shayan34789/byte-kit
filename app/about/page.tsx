@@ -36,13 +36,13 @@ const sections = [
   {
     heading: "Why it exists",
     body: [
-      "Most online tools of this kind either require an account, send your data to a server, or bury the actual tool under advertising. Byte-Kit is built on the opposite idea: open a page, use the tool, close the tab. No sign-up and no uploads — your input stays on your device.",
+      "Most online tools of this kind either require an account, send your data to a server, or bury the actual tool under clutter. Byte-Kit is built on the opposite idea: open a page, use the tool, close the tab. No sign-up and no uploads — your input stays on your device.",
     ],
   },
   {
     heading: "Who builds it",
     body: [
-      "Byte-Kit is an independent one-person project. It's designed, built, and maintained by a solo developer who got tired of ugly, ad-stuffed tool pages and decided to make the clean version. If you'd like to follow along or contribute, the site's source code is public on GitHub.",
+      "Byte-Kit is an independent one-person project. It's designed, built, and maintained by a solo developer who got tired of ugly, cluttered tool pages and decided to make the clean version. If you'd like to follow along or contribute, the site's source code is public on GitHub.",
     ],
   },
   {

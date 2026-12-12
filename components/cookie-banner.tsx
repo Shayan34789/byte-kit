@@ -23,7 +23,7 @@ export function CookieBanner() {
   return (
     <div className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-col gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950/95 p-3 shadow-xl sm:inset-x-4 sm:bottom-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4 sm:px-5">
       <p className="text-[13px] leading-5 text-zinc-300 sm:text-sm sm:leading-6">
-        We use a small cookie to remember your preferences, plus privacy-friendly analytics to understand aggregate usage. No personal data is collected.
+        We use a small cookie to remember your preferences. Google Analytics and Google AdSense may also set cookies for aggregate usage and advertising — what you type or convert in the tools never leaves your browser.
       </p>
       <div className="flex shrink-0 gap-2">
         <button
