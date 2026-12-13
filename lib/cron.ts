@@ -224,34 +224,77 @@ function describeNamed(field: CronField, names: string[], offset: number): strin
   return joinList(values.map((v) => names[v - offset]));
 }
 
+// Summarize a numeric value set without listing every value: contiguous
+// runs become ranges and even steps become "in steps of n", so a schedule
+// like "* 9-17" explains as hours 9 through 17 instead of a 300-character
+// list of every minute and hour.
+function describeValues(values: number[], singular: string, plural: string): string {
+  if (values.length === 1) return `${singular} ${values[0]}`;
+  if (isContiguous(values)) {
+    return `${plural} ${values[0]} through ${values[values.length - 1]}`;
+  }
+  const step = values[1] - values[0];
+  if (
+    step > 1 &&
+    values.length > 3 &&
+    values.every((v, i) => i === 0 || v === values[i - 1] + step)
+  ) {
+    return `${plural} ${values[0]} to ${values[values.length - 1]} in steps of ${step}`;
+  }
+  // Compress any contiguous runs inside a mixed list (0,1,2,10 -> 0-2, 10).
+  const parts: string[] = [];
+  for (let i = 0; i < values.length; ) {
+    let j = i;
+    while (j + 1 < values.length && values[j + 1] === values[j] + 1) j++;
+    parts.push(j - i >= 2 ? `${values[i]}-${values[j]}` : String(values[i]));
+    if (j - i < 2) {
+      for (let k = i + 1; k <= j; k++) parts.push(String(values[k]));
+    }
+    i = j + 1;
+  }
+  return `${plural} ${joinList(parts)}`;
+}
+
 function describeTime(cron: ParsedCron): string {
   const minutes = sortedValues(cron.minute);
   const hours = sortedValues(cron.hour);
   const minuteStep = /^\*\/(\d+)$/.exec(cron.minute.text);
   const hourStep = /^\*\/(\d+)$/.exec(cron.hour.text);
+  // Judge by the value set, not the text: */1 and 0-59 also mean "all".
+  const allMinutes = minutes.length === 60;
+  const allHours = hours.length === 24;
 
-  if (!cron.minute.restricted && !cron.hour.restricted) return "Every minute";
+  if (allMinutes && allHours) return "Every minute";
   // Single-value checks come before step checks: a step larger than the
   // field (*/60, */100) matches only minute 0, so "every 100 minutes"
   // would misdescribe an hourly schedule.
   if (minutes.length === 1 && hours.length === 1) {
     return `At ${pad(hours[0])}:${pad(minutes[0])}`;
   }
-  if (minutes.length === 1 && !cron.hour.restricted) {
+  if (minutes.length === 1 && allHours) {
     return `At minute ${minutes[0]} past every hour`;
   }
-  if (minuteStep && !cron.hour.restricted) {
+  if (minuteStep && allHours) {
     const n = Number(minuteStep[1]);
     return n === 1 ? "Every minute" : `Every ${n} minutes`;
   }
-  if (!cron.minute.restricted && hours.length === 1) {
+  if (allMinutes && hours.length === 1) {
     return `Every minute from ${pad(hours[0])}:00 through ${pad(hours[0])}:59`;
+  }
+  if (allMinutes) {
+    return `Every minute during ${describeValues(hours, "hour", "hours")}`;
   }
   if (minuteStep && hours.length === 1) {
     const n = Number(minuteStep[1]);
     return n === 1
       ? `Every minute during the ${pad(hours[0])}:00 hour`
       : `Every ${n} minutes during the ${pad(hours[0])}:00 hour`;
+  }
+  if (minuteStep) {
+    const n = Number(minuteStep[1]);
+    if (n > 1) {
+      return `Every ${n} minutes during ${describeValues(hours, "hour", "hours")}`;
+    }
   }
   if (minutes.length === 1 && hourStep) {
     const n = Number(hourStep[1]);
@@ -262,14 +305,10 @@ function describeTime(cron: ParsedCron): string {
   if (minutes.length === 1 && hours.length > 1 && isContiguous(hours)) {
     return `At minute ${minutes[0]} past every hour from ${pad(hours[0])}:00 through ${pad(hours[hours.length - 1])}:00`;
   }
-  const minutePart =
-    minutes.length === 1
-      ? `minute ${minutes[0]}`
-      : `minutes ${joinList(minutes.map(String))}`;
-  const hourPart =
-    hours.length === 1
-      ? `hour ${hours[0]}`
-      : `hours ${joinList(hours.map(String))}`;
+  const minutePart = describeValues(minutes, "minute", "minutes");
+  const hourPart = allHours
+    ? "every hour"
+    : describeValues(hours, "hour", "hours");
   return `At ${minutePart} past ${hourPart}`;
 }
 
@@ -279,21 +318,12 @@ export function explainCron(cron: ParsedCron): string {
   const dom = cron.dayOfMonth;
   const dow = cron.dayOfWeek;
   if (dom.restricted && dow.restricted) {
-    const domValues = sortedValues(dom);
-    const domPart =
-      domValues.length > 2 && isContiguous(domValues)
-        ? `day-of-month ${domValues[0]} through ${domValues[domValues.length - 1]}`
-        : `day-of-month ${joinList(domValues.map(String))}`;
+    const domPart = describeValues(sortedValues(dom), "day-of-month", "day-of-month");
     text += `, on ${domPart} or on ${describeNamed(dow, DAY_NAMES, 0)}`;
   } else if (dow.restricted) {
     text += `, ${describeNamed(dow, DAY_NAMES, 0)}`;
   } else if (dom.restricted) {
-    const domValues = sortedValues(dom);
-    if (domValues.length > 2 && isContiguous(domValues)) {
-      text += `, on day-of-month ${domValues[0]} through ${domValues[domValues.length - 1]}`;
-    } else {
-      text += `, on day-of-month ${joinList(domValues.map(String))}`;
-    }
+    text += `, on ${describeValues(sortedValues(dom), "day-of-month", "day-of-month")}`;
   }
 
   if (cron.month.restricted) {
