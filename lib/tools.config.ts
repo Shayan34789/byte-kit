@@ -475,6 +475,20 @@ export const tools: ToolDefinition[] = [
     ],
   },
   {
+    slug: "cron-expression-generator",
+    title: "Cron Expression Generator & Explainer",
+    description: "Build and explain cron expressions with a visual editor, plain-English translation and the next five run times in your timezone — free, private, in your browser.",
+    category: "Generator",
+    iconName: "Clock",
+    implemented: true,
+    usage: [
+      "Pick a preset, or edit the five fields — minute, hour, day of month, month, day of week.",
+      "Or type a full cron expression and read the plain-English explanation below it.",
+      "Check the next 5 run times in your timezone before you deploy the schedule.",
+      "Copy the expression into your crontab, CI config, or scheduler.",
+    ],
+  },
+  {
     slug: "json-to-typescript",
     title: "JSON to TypeScript",
     description: "Generate clean TypeScript interfaces or type aliases from JSON data or JSON Schema. Paste a sample payload and get typed definitions with optional fields marked.",
@@ -522,14 +536,15 @@ export const relatedToolsMap: Record<string, string[]> = {
   "svg-optimizer": ["image-svg-converter", "favicon-generator", "image-to-base64"],
   "favicon-generator": ["svg-optimizer", "image-svg-converter", "svg-to-component"],
   "sql-formatter": ["json-formatter", "json-yaml-csv", "regex-tester"],
-  "curl-converter": ["json-formatter", "json-to-typescript", "sql-formatter"],
-  "git-command-builder": ["regex-tester", "case-converter", "invisible-character-cleaner"],
+  "curl-converter": ["cron-expression-generator", "json-formatter", "json-to-typescript"],
+  "git-command-builder": ["cron-expression-generator", "regex-tester", "case-converter"],
   "hash-generator": ["jwt-decoder", "password-uuid-generator", "bcrypt-tester"],
   "bcrypt-tester": ["password-uuid-generator", "hash-generator", "jwt-decoder"],
   "tailwind-css-converter": ["glassmorphism-generator", "box-shadow-generator", "px-to-rem"],
   "svg-to-component": ["svg-optimizer", "image-svg-converter", "favicon-generator"],
   "gradient-generator": ["glassmorphism-generator", "box-shadow-generator", "color-converter"],
   "json-to-typescript": ["json-formatter", "json-yaml-csv", "curl-converter"],
+  "cron-expression-generator": ["git-command-builder", "regex-tester", "curl-converter"],
 };
 
 export const getRelatedTools = (slug: string): ToolDefinition[] =>

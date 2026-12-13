@@ -244,6 +244,44 @@ export const toolContent: Record<string, ToolContent> = {
       },
     ],
   },
+  "cron-expression-generator": {
+    details: [
+      "The Cron Expression Generator builds and explains standard five-field cron schedules — the format used by Linux crontab, GitHub Actions, Kubernetes CronJobs, Vercel Cron, and most job schedulers. Pick a preset, edit the five fields visually, or paste an existing expression to get a plain-English translation and the next five run times in your own timezone. It is for anyone who has ever stared at 0 9 * * 1-5 and had to count fields on their fingers to be sure it means 9am on weekdays, and for anyone about to deploy a schedule they cannot afford to get wrong — a backup that runs every minute instead of every day, or a report that fires on Sunday instead of Monday.",
+      "A cron expression is five fields in a fixed order: minute (0–59), hour (0–23), day of month (1–31), month (1–12), and day of week (0–7, where both 0 and 7 mean Sunday). Each field accepts an asterisk for every value, a single number, a comma list like 1,15, a range like 9-17, and a step like */15 for every fifteen minutes. Month and day fields also accept three-letter names — JAN through DEC and SUN through SAT — so 0 9 * * MON-FRI and 0 9 * * 1-5 are the same schedule. The generator validates every field as you type and explains exactly which field is wrong and why, instead of leaving you to decode a scheduler error log after deployment. The common aliases @hourly, @daily, @weekly, @monthly, and @yearly are understood too.",
+      "One rule catches almost everyone: when both day of month and day of week are restricted, cron runs the job when either field matches, not when both do. The expression 0 0 13 * 5 does not mean Friday the 13th — it means midnight on the 13th of every month and midnight every Friday. This tool follows that standard rule in both its explanation and its next-run calculation, and calls it out in the translation so the behavior is never a surprise. The next five run times are computed from the current moment in your browser's timezone, which makes month boundaries, leap days, and weekday skips easy to verify at a glance: a February 29 schedule correctly jumps to the next leap year, and an impossible date like April 31 is reported as never running rather than silently rolling into May.",
+      "Schedules are usually written in server time, and that is where the second classic mistake happens: a job set for 0 9 * * * on a UTC server fires at 2pm in Karachi and 4am in New York. Checking the next run times here, in your timezone, before pasting the expression into a crontab or CI workflow catches that offset while it is still free to fix. Note the limits of the format itself: standard cron has no seconds field and no year field, so if your scheduler uses six fields — Quartz, Spring, and some cloud schedulers put seconds first — remove the leading field to check the rest of the schedule here. Everything runs locally in your browser; expressions you paste are never sent anywhere.",
+    ],
+    example: {
+      intro: "Six schedules developers reach for constantly, translated. Paste any of them into the tool to see the next five run times from now.",
+      inputLabel: "Expressions",
+      input: "*/15 * * * *\n0 * * * *\n0 0 * * *\n0 9 * * 1-5\n0 0 1 * *\n30 2 * * 0",
+      outputLabel: "Meaning",
+      output: "Every 15 minutes\nAt minute 0 past every hour\nAt 00:00 (daily at midnight)\nAt 09:00, Monday through Friday\nAt 00:00, on day-of-month 1 (monthly)\nAt 02:30, Sunday (weekly)",
+      note: "The pattern to remember: minute first, then hour. 30 2 is 02:30, not 30 past the second hour of anything — and the weekday field counts Sunday as 0.",
+    },
+    faqs: [
+      {
+        question: "What do the five fields in a cron expression mean?",
+        answer: "In order: minute (0–59), hour (0–23), day of month (1–31), month (1–12), and day of week (0–7, with 0 and 7 both meaning Sunday). An asterisk means every value, so 0 9 * * * is 9:00am every day — minute 0, hour 9, and every day, month, and weekday. Month and weekday fields also accept names like JAN and MON.",
+      },
+      {
+        question: "How do I run a job every 5 minutes, or every 15 minutes?",
+        answer: "Use a step in the minute field: */5 * * * * runs every five minutes and */15 * * * * every fifteen. Steps work in any field — 0 */6 * * * runs at minute 0 every six hours, and 0 9-17/2 * * * runs every two hours across the working day. The step always starts counting from the beginning of the field's range.",
+      },
+      {
+        question: "Why does 0 0 13 * 5 not mean Friday the 13th?",
+        answer: "Because of cron's oldest rule: when both day of month and day of week are restricted, the job runs when either one matches. That expression fires at midnight on the 13th of every month and at midnight every Friday. To get a true Friday-the-13th job you need a wrapper check inside the script itself — plain cron cannot express it.",
+      },
+      {
+        question: "Which timezone do cron schedules use?",
+        answer: "The timezone of the machine or service running the scheduler — often UTC on cloud servers and in GitHub Actions, whatever you set in Kubernetes, and the system timezone for a local crontab. This tool shows next run times in your browser's timezone, so compare carefully: if your server is on UTC and you are in Karachi (UTC+5), a 9am job there is 0 4 * * * in the expression.",
+      },
+      {
+        question: "What is the difference between 5-field and 6-field cron?",
+        answer: "Standard Unix cron has five fields and minute precision. Some schedulers — Quartz, Spring, AWS EventBridge in its own way, and several JavaScript libraries — add a sixth field, usually seconds at the front, so 0 0 9 * * * means 9:00:00am. If you paste a six-field expression here, the tool flags it; dropping the first field gives you the equivalent five-field schedule to verify.",
+      },
+    ],
+  },
   "curl-converter": {
     details: [
       "Every API workflow eventually produces a curl command — copied from a browser's Network tab, lifted from documentation, or shared by a teammate — and then someone has to rewrite it by hand in real code. This converter does that translation into five targets: JavaScript fetch, JavaScript axios, Python requests, Go, and PHP. Paste the command, pick the target, and the URL, method, headers, body, and authentication arrive in idiomatic form for that language. It is meant for developers integrating an API they have only seen demonstrated in curl, and for anyone debugging why a request behaves differently in code than in the terminal.",

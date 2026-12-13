@@ -30,6 +30,7 @@ import {
   ShieldCheck,
   ArrowsLeftRight,
   ArrowUpRight,
+  Clock,
   Command,
   X,
   List,
@@ -87,6 +88,8 @@ function getToolIcon(name: string) {
       return ShieldCheck;
     case "ArrowsLeftRight":
       return ArrowsLeftRight;
+    case "Clock":
+      return Clock;
     default:
       return Sparkle;
   }

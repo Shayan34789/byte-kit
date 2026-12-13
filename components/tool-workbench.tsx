@@ -90,6 +90,10 @@ const JsonToTypescript = dynamic(
   () => import("./tools/json-to-typescript").then((m) => m.JsonToTypescript),
   { ssr: false, loading: () => <ToolLoading /> }
 );
+const CronGenerator = dynamic(
+  () => import("./tools/cron-generator").then((m) => m.CronGenerator),
+  { ssr: false, loading: () => <ToolLoading /> }
+);
 
 type Props = { slug: string };
 
@@ -1655,6 +1659,8 @@ export function ToolWorkbench({ slug }: Props) {
       return <GradientGenerator />;
     case "json-to-typescript":
       return <JsonToTypescript />;
+    case "cron-expression-generator":
+      return <CronGenerator />;
     default:
       return (
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-8 text-center font-mono text-xs text-zinc-500">

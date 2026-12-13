@@ -1,6 +1,6 @@
 # Byte-Kit
 
-> 33 free developer tools that run entirely in your browser — JSON formatter, JWT decoder, image converters, regex tester, SQL formatter, cURL converter, Git command builder, and more. No uploads, no accounts, no signup. Your pasted data never leaves your device.
+> 34 free developer tools that run entirely in your browser — JSON formatter, JWT decoder, image converters, regex tester, SQL formatter, cURL converter, Git command builder, and more. No uploads, no accounts, no signup. Your pasted data never leaves your device.
 
 ## Tools
 
@@ -37,6 +37,7 @@
 - [SVG to React Component](https://byte-kit.dev/tools/svg-to-component): Turn SVG markup into a typed TypeScript React component or Vue SFC.
 - [CSS Gradient Generator](https://byte-kit.dev/tools/gradient-generator): Design multi-stop linear, radial, and mesh-style gradients with live preview.
 - [JSON to TypeScript](https://byte-kit.dev/tools/json-to-typescript): Generate clean TypeScript interfaces from JSON data or JSON Schema.
+- [Cron Expression Generator & Explainer](https://byte-kit.dev/tools/cron-expression-generator): Build and explain cron expressions with presets, plain-English translation, and next run times.
 
 ## Pages
 
