@@ -231,23 +231,33 @@ function describeTime(cron: ParsedCron): string {
   const hourStep = /^\*\/(\d+)$/.exec(cron.hour.text);
 
   if (!cron.minute.restricted && !cron.hour.restricted) return "Every minute";
-  if (minuteStep && !cron.hour.restricted) {
-    return `Every ${minuteStep[1]} minutes`;
-  }
+  // Single-value checks come before step checks: a step larger than the
+  // field (*/60, */100) matches only minute 0, so "every 100 minutes"
+  // would misdescribe an hourly schedule.
   if (minutes.length === 1 && hours.length === 1) {
     return `At ${pad(hours[0])}:${pad(minutes[0])}`;
   }
   if (minutes.length === 1 && !cron.hour.restricted) {
     return `At minute ${minutes[0]} past every hour`;
   }
+  if (minuteStep && !cron.hour.restricted) {
+    const n = Number(minuteStep[1]);
+    return n === 1 ? "Every minute" : `Every ${n} minutes`;
+  }
   if (!cron.minute.restricted && hours.length === 1) {
     return `Every minute from ${pad(hours[0])}:00 through ${pad(hours[0])}:59`;
   }
   if (minuteStep && hours.length === 1) {
-    return `Every ${minuteStep[1]} minutes during the ${pad(hours[0])}:00 hour`;
+    const n = Number(minuteStep[1]);
+    return n === 1
+      ? `Every minute during the ${pad(hours[0])}:00 hour`
+      : `Every ${n} minutes during the ${pad(hours[0])}:00 hour`;
   }
   if (minutes.length === 1 && hourStep) {
-    return `At minute ${minutes[0]} past every ${hourStep[1]} hours`;
+    const n = Number(hourStep[1]);
+    return n === 1
+      ? `At minute ${minutes[0]} past every hour`
+      : `At minute ${minutes[0]} past every ${n} hours`;
   }
   if (minutes.length === 1 && hours.length > 1 && isContiguous(hours)) {
     return `At minute ${minutes[0]} past every hour from ${pad(hours[0])}:00 through ${pad(hours[hours.length - 1])}:00`;

@@ -34,7 +34,8 @@ function formatRun(date: Date): string {
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
+    // h23 avoids "24:00" at midnight in locales that use the h24 cycle.
+    hourCycle: "h23",
   });
 }
 
@@ -55,16 +56,36 @@ export function CronGenerator() {
     [result, now]
   );
 
-  const fields = useMemo(() => {
-    const parts = expression.trim().split(/\s+/).filter(Boolean);
-    return FIELD_LABELS.map((_, i) => parts[i] ?? "");
-  }, [expression]);
+  // Builder fields keep their own state so a field can sit empty (or hold
+  // half-typed letters) while editing, instead of snapping back to "*"
+  // and turning the next keystroke into "*9". The expression treats an
+  // empty field as "*" until the user leaves it.
+  const [fields, setFields] = useState<string[]>(() =>
+    FIELD_LABELS.map((_, i) => expression.split(" ")[i] ?? "")
+  );
+
+  const syncFromExpression = (value: string) => {
+    setExpression(value);
+    // Expand @daily-style aliases so the builder shows real fields.
+    const parsed = parseCron(value);
+    const source = parsed.ok ? parsed.cron.expression : value;
+    const parts = source.trim().split(/\s+/).filter(Boolean);
+    setFields(FIELD_LABELS.map((_, i) => parts[i] ?? ""));
+  };
 
   const setField = (index: number, value: string) => {
-    const parts = expression.trim().split(/\s+/).filter(Boolean);
-    while (parts.length < 5) parts.push("*");
-    parts[index] = value === "" ? "*" : value;
-    setExpression(parts.slice(0, 5).join(" "));
+    // A space inside a builder field would shift every later field.
+    const next = [...fields];
+    next[index] = value.replace(/\s+/g, "");
+    setFields(next);
+    setExpression(next.map((f) => (f === "" ? "*" : f)).join(" "));
+  };
+
+  const refillField = (index: number) => {
+    if (fields[index] !== "") return;
+    const next = [...fields];
+    next[index] = "*";
+    setFields(next);
   };
 
   const timezone = useMemo(
@@ -79,8 +100,8 @@ export function CronGenerator() {
           <button
             key={preset.expression}
             type="button"
-            onClick={() => setExpression(preset.expression)}
-            className={`rounded-lg border px-3 py-2 font-mono text-xs transition-all ${
+            onClick={() => syncFromExpression(preset.expression)}
+            className={`rounded-lg border px-3 py-2.5 font-mono text-xs transition-all ${
               expression.trim() === preset.expression
                 ? "border-blue-500/40 bg-blue-500/10 text-blue-200"
                 : "border-zinc-800 bg-[#121316] text-zinc-300 hover:border-zinc-600"
@@ -101,9 +122,13 @@ export function CronGenerator() {
             <input
               value={fields[i]}
               onChange={(e) => setField(i, e.target.value)}
+              onBlur={() => refillField(i)}
               spellCheck={false}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
               aria-label={`${field.label} (${field.hint})`}
-              className="w-full rounded-lg border border-zinc-800 bg-[#121316] px-3 py-2 text-center font-mono text-sm text-zinc-200 outline-none focus:border-blue-500/40"
+              className="w-full rounded-lg border border-zinc-800 bg-[#121316] px-3 py-2 text-center font-mono text-base text-zinc-200 outline-none focus:border-blue-500/40 sm:text-sm"
             />
             <span className="text-center text-[11px] text-zinc-500">{field.hint}</span>
           </label>
@@ -123,8 +148,12 @@ export function CronGenerator() {
         <input
           id="cron-expression"
           value={expression}
-          onChange={(e) => setExpression(e.target.value)}
+          onChange={(e) => syncFromExpression(e.target.value)}
           spellCheck={false}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          aria-invalid={!result.ok}
           placeholder="0 9 * * 1-5"
           className="w-full rounded-xl border border-zinc-800 bg-[#121316] p-4 font-mono text-base text-blue-300 outline-none placeholder:text-zinc-600 focus:border-blue-500/40"
         />
@@ -135,7 +164,10 @@ export function CronGenerator() {
           </p>
         ) : (
           !result.ok && (
-            <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 font-mono text-xs leading-relaxed text-rose-300">
+            <p
+              role="alert"
+              className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 font-mono text-xs leading-relaxed text-rose-300"
+            >
               {result.error}
             </p>
           )
