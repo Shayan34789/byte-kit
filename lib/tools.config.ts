@@ -489,6 +489,20 @@ export const tools: ToolDefinition[] = [
     ],
   },
   {
+    slug: "unix-timestamp-converter",
+    title: "Unix Timestamp Converter",
+    description: "Convert Unix timestamps to human dates and back — seconds, milliseconds, microseconds and nanoseconds auto-detected, with local time, UTC, ISO 8601 and relative time. Free, in your browser.",
+    category: "Converter",
+    iconName: "Timer",
+    implemented: true,
+    usage: [
+      "Watch the current Unix time tick at the top, or pause it to copy an exact value.",
+      "Paste a timestamp — seconds, milliseconds, microseconds, or nanoseconds are detected automatically.",
+      "Read the date in your timezone, UTC, and ISO 8601, plus how long ago it was.",
+      "Or pick a date and time below to get its timestamp in seconds and milliseconds.",
+    ],
+  },
+  {
     slug: "json-to-typescript",
     title: "JSON to TypeScript",
     description: "Generate clean TypeScript interfaces or type aliases from JSON data or JSON Schema. Paste a sample payload and get typed definitions with optional fields marked.",
@@ -518,7 +532,7 @@ export const relatedToolsMap: Record<string, string[]> = {
   "box-shadow-generator": ["glassmorphism-generator", "gradient-generator", "color-converter"],
   "llm-token-counter": ["prompt-template-generator", "invisible-character-cleaner", "case-converter"],
   "invisible-character-cleaner": ["llm-token-counter", "case-converter", "regex-tester"],
-  "jwt-decoder": ["url-base64", "password-uuid-generator", "bcrypt-tester"],
+  "jwt-decoder": ["unix-timestamp-converter", "url-base64", "password-uuid-generator"],
   "password-uuid-generator": ["jwt-decoder", "exif-remover", "invisible-character-cleaner"],
   "image-svg-converter": ["batch-image-converter", "image-compressor", "svg-to-component"],
   "url-base64": ["jwt-decoder", "html-entity-encoder", "image-to-base64"],
@@ -544,7 +558,8 @@ export const relatedToolsMap: Record<string, string[]> = {
   "svg-to-component": ["svg-optimizer", "image-svg-converter", "favicon-generator"],
   "gradient-generator": ["glassmorphism-generator", "box-shadow-generator", "color-converter"],
   "json-to-typescript": ["json-formatter", "json-yaml-csv", "curl-converter"],
-  "cron-expression-generator": ["git-command-builder", "regex-tester", "curl-converter"],
+  "cron-expression-generator": ["unix-timestamp-converter", "git-command-builder", "curl-converter"],
+  "unix-timestamp-converter": ["cron-expression-generator", "jwt-decoder", "curl-converter"],
 };
 
 export const getRelatedTools = (slug: string): ToolDefinition[] =>

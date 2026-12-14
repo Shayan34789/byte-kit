@@ -31,6 +31,7 @@ import {
   ArrowsLeftRight,
   ArrowUpRight,
   Clock,
+  Timer,
   Command,
   X,
   List,
@@ -90,6 +91,8 @@ function getToolIcon(name: string) {
       return ArrowsLeftRight;
     case "Clock":
       return Clock;
+    case "Timer":
+      return Timer;
     default:
       return Sparkle;
   }

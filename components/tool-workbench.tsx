@@ -94,6 +94,13 @@ const CronGenerator = dynamic(
   () => import("./tools/cron-generator").then((m) => m.CronGenerator),
   { ssr: false, loading: () => <ToolLoading /> }
 );
+const UnixTimestampConverter = dynamic(
+  () =>
+    import("./tools/unix-timestamp-converter").then(
+      (m) => m.UnixTimestampConverter
+    ),
+  { ssr: false, loading: () => <ToolLoading /> }
+);
 
 type Props = { slug: string };
 
@@ -1661,6 +1668,8 @@ export function ToolWorkbench({ slug }: Props) {
       return <JsonToTypescript />;
     case "cron-expression-generator":
       return <CronGenerator />;
+    case "unix-timestamp-converter":
+      return <UnixTimestampConverter />;
     default:
       return (
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-8 text-center font-mono text-xs text-zinc-500">

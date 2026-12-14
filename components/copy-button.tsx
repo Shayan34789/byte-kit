@@ -10,9 +10,22 @@ export function CopyButton({ value }: { value: string }) {
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      // Clipboard can be unavailable (permissions, insecure context);
-      // fail quietly instead of an unhandled rejection.
-      return;
+      // Clipboard API can be unavailable (permissions, insecure context);
+      // fall back to a temporary textarea + execCommand, and only give
+      // up quietly if that fails too.
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = value;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (!ok) return;
+      } catch {
+        return;
+      }
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);

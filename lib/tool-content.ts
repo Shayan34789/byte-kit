@@ -282,6 +282,44 @@ export const toolContent: Record<string, ToolContent> = {
       },
     ],
   },
+  "unix-timestamp-converter": {
+    details: [
+      "The Unix Timestamp Converter turns the bare numbers that fill logs, databases, and API responses into dates a human can read — and turns a date you pick back into the number your code expects. A Unix timestamp (also called epoch time or POSIX time) is simply a count of seconds since midnight UTC on 1 January 1970, ignoring leap seconds. That single definition is why the format is everywhere: it is one integer, it sorts chronologically, it has no timezone or daylight-saving ambiguity, and every language can produce it. The current time is ticking at the top of the tool in both seconds and milliseconds, ready to pause and copy when you need an exact value for a test fixture, a cache key, or an expiry claim.",
+      "The catch is units. JavaScript's Date.now(), Java's System.currentTimeMillis(), and most browser and mobile APIs count milliseconds, so a current value has 13 digits. Unix tools, JWT iat and exp claims, and most databases count seconds — 10 digits today. Go's UnixNano(), Rust's duration_since(UNIX_EPOCH), and high-resolution timers go further to microseconds (16 digits) or nanoseconds (19 digits). Paste any of them and this converter detects the unit from the size of the number, then shows the instant in your local timezone, in UTC, as an ISO 8601 string, and as relative time such as \"3 days ago\". If a value is genuinely ambiguous — a millisecond timestamp from early 1973 is the same size as a seconds timestamp from the year 5138 — the unit buttons force the interpretation you mean. Thousands separators (1,700,000,000), fractional seconds (1700000000.5), surrounding whitespace, and a leading plus sign are all accepted; anything that is not a number gets a plain explanation instead of a wrong date.",
+      "Two boundaries are worth knowing. Negative timestamps are perfectly valid and mean moments before 1970: -1 is 31 December 1969 at 23:59:59 UTC, and historical dates convert the same way, so a birth date in 1960 or an event in 1900 is just a larger negative number. At the other end, 2147483647 — 19 January 2038 at 03:14:07 UTC — is the largest value a signed 32-bit integer can hold, the famous Year 2038 problem for old systems that stored time in 32 bits. This converter uses 64-bit arithmetic throughout, so 2147483648 and far-future dates like the year 2100 (4102444800) convert without drama, as do leap days: 29 February 2024 exists, 29 February 2023 does not, and the date picker tells you rather than silently rolling into March.",
+      "Converting in the other direction, pick a date and time and choose whether you are entering it in your local timezone or in UTC; the tool returns seconds and milliseconds plus the same instant rendered both ways, so the offset is never a guess. This is the step that catches the classic bug: a timestamp itself has no timezone — 1700000000 is the same instant in Karachi, London, and New York — but the wall-clock reading of it differs by hours, and entering \"9am\" while thinking UTC on a machine set to local time shifts a scheduled job, a token expiry, or a report window by exactly your offset. Checking both renderings here, before the value goes into code or a database, makes that shift visible while it is still free to fix. Everything runs locally in your browser; timestamps you paste, including ones from private logs, are never sent anywhere.",
+    ],
+    example: {
+      intro: "Five timestamps worth recognising on sight, shown in UTC. Paste any of them into the tool to see the same instant in your timezone.",
+      inputLabel: "Timestamps (seconds)",
+      input: "0\n-1\n1000000000\n1700000000\n2147483647",
+      outputLabel: "UTC date",
+      output: "Thu, 1 Jan 1970, 00:00:00 — the epoch\nWed, 31 Dec 1969, 23:59:59 — one second before it\nSun, 9 Sep 2001, 01:46:40 — the billion-second mark\nTue, 14 Nov 2023, 22:13:20\nTue, 19 Jan 2038, 03:14:07 — the 32-bit limit",
+      note: "Add three zeros to any of these and you have the millisecond form JavaScript uses: 1700000000000 is the same instant as 1700000000, and the converter tells them apart by size.",
+    },
+    faqs: [
+      {
+        question: "How do I tell if a timestamp is in seconds or milliseconds?",
+        answer: "Count the digits. A current timestamp in seconds has 10 digits (1700000000), in milliseconds 13 (1700000000000), in microseconds 16, and in nanoseconds 19. Each extra group of three digits is a factor of a thousand. This converter detects the unit from the size automatically and tells you which one it chose; if you know better — for example a 13-digit value that really is seconds in a far-future schedule — the unit buttons override the guess.",
+      },
+      {
+        question: "What timezone is a Unix timestamp in?",
+        answer: "None — and that is the point. A timestamp counts seconds since 1 January 1970 at midnight UTC, so it names one instant worldwide. Timezones only enter when that instant is displayed: 1700000000 reads as 22:13 in London, 03:13 the next morning in Karachi, and 17:13 in New York, all the same moment. Bugs happen when a local wall-clock time is converted as if it were UTC or the reverse, which is why this tool always shows both renderings side by side.",
+      },
+      {
+        question: "What is the Year 2038 problem?",
+        answer: "Systems that stored Unix time in a signed 32-bit integer run out of room at 2147483647, which is 19 January 2038 at 03:14:07 UTC; the next second wraps around to a date in 1901. It is the same class of bug as Y2K, and the fix — 64-bit timestamps, which reach hundreds of billions of years — is already standard in modern languages, databases, and filesystems. Try the 2038 limit preset above, then add one second: this converter handles it, and so does any current platform.",
+      },
+      {
+        question: "Can a timestamp be negative, or before 1970?",
+        answer: "Yes. Negative values count backwards from the epoch, so -1 is the last second of 1969 and -2208988800 is 1 January 1900. Dates before 1970 — birth dates, historical records, expiry dates set in the past — are ordinary negative timestamps. The only limit is the range of representable dates, roughly 271821 BCE to 275760 CE, which no real log file is going to exceed.",
+      },
+      {
+        question: "Why does JavaScript give a longer timestamp than Python or my database?",
+        answer: "They count different units. JavaScript's Date.now() and Java's System.currentTimeMillis() return milliseconds, so their values are a thousand times larger than the seconds returned by Python's time.time(), PHP's time(), SQL epoch extraction, and JWT iat/exp claims. Dividing a millisecond value by 1000 (or using Math.floor(Date.now() / 1000)) gives the seconds form. Mixing the two up is a classic bug: a token expiry written in milliseconds and read as seconds lands in the year 55,000, and this converter's auto-detection is built to spot exactly that.",
+      },
+    ],
+  },
   "curl-converter": {
     details: [
       "Every API workflow eventually produces a curl command — copied from a browser's Network tab, lifted from documentation, or shared by a teammate — and then someone has to rewrite it by hand in real code. This converter does that translation into five targets: JavaScript fetch, JavaScript axios, Python requests, Go, and PHP. Paste the command, pick the target, and the URL, method, headers, body, and authentication arrive in idiomatic form for that language. It is meant for developers integrating an API they have only seen demonstrated in curl, and for anyone debugging why a request behaves differently in code than in the terminal.",

@@ -1,6 +1,6 @@
 # Byte-Kit
 
-> 34 free developer tools that run entirely in your browser — JSON formatter, JWT decoder, image converters, regex tester, SQL formatter, cURL converter, Git command builder, and more. No uploads, no accounts, no signup. Your pasted data never leaves your device.
+> 35 free developer tools that run entirely in your browser — JSON formatter, JWT decoder, image converters, regex tester, SQL formatter, cURL converter, Git command builder, and more. No uploads, no accounts, no signup. Your pasted data never leaves your device.
 
 ## Tools
 
@@ -38,6 +38,7 @@
 - [CSS Gradient Generator](https://byte-kit.dev/tools/gradient-generator): Design multi-stop linear, radial, and mesh-style gradients with live preview.
 - [JSON to TypeScript](https://byte-kit.dev/tools/json-to-typescript): Generate clean TypeScript interfaces from JSON data or JSON Schema.
 - [Cron Expression Generator & Explainer](https://byte-kit.dev/tools/cron-expression-generator): Build and explain cron expressions with presets, plain-English translation, and next run times.
+- [Unix Timestamp Converter](https://byte-kit.dev/tools/unix-timestamp-converter): Convert Unix timestamps to dates and back, with seconds/milliseconds/microseconds/nanoseconds auto-detected, local time, UTC, ISO 8601, and relative time.
 
 ## Pages
 
